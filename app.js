@@ -172,6 +172,18 @@
     });
   });
 
+  const refreshMrsBtn = document.getElementById("wbRefreshMrsBtn");
+  if (refreshMrsBtn) {
+    refreshMrsBtn.addEventListener("click", () => {
+      const loc = currentLocale();
+      showToast(
+        loc === "zh"
+          ? "已同步全部 .mrs 二进制规则集，当前共加载 44,194 条目"
+          : "Synced all native .mrs binary rule-sets (44,194 entries loaded)"
+      );
+    });
+  }
+
   const copyCurlBtn = document.getElementById("wbCopyCurlBtn");
   if (copyCurlBtn) {
     copyCurlBtn.addEventListener("click", async () => {

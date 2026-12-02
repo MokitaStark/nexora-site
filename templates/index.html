@@ -84,8 +84,9 @@
           <div class="wb-mode-bar" role="tablist" aria-label="Workbench Showcase Tabs">
             <button type="button" class="wb-mode-btn active" data-wb-target="dashboard"><span class="cmd">01</span><span data-i18n="wb.mode.dash">Telemetry &amp; Modes</span></button>
             <button type="button" class="wb-mode-btn" data-wb-target="proxies"><span class="cmd">02</span><span data-i18n="wb.mode.proxies">Subscriptions &amp; Nodes</span></button>
-            <button type="button" class="wb-mode-btn" data-wb-target="logs"><span class="cmd">03</span><span data-i18n="wb.mode.logs">Routing Logs</span></button>
-            <button type="button" class="wb-mode-btn" data-wb-target="mitm"><span class="cmd">04</span><span data-i18n="wb.mode.mitm">MITM Capture</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="rules"><span class="cmd">03</span><span data-i18n="wb.mode.rules">Rules &amp; MRS</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="logs"><span class="cmd">04</span><span data-i18n="wb.mode.logs">Routing Logs</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="mitm"><span class="cmd">05</span><span data-i18n="wb.mode.mitm">MITM Capture</span></button>
           </div>
 
           <div class="bezel-shell">
@@ -93,18 +94,18 @@
               <aside class="wb-sidebar">
                 <div class="wb-sidebar-top">
                   <div class="traffic-lights"><span class="tl tl-red"></span><span class="tl tl-yellow"></span><span class="tl tl-green"></span></div>
-                </div>
-                <div class="wb-app-brand">
-                  <img class="brand-mark-dark" src="./assets/app-icon.png" alt="Nexora" width="20" height="20" style="border-radius:5px" />
-                  <img class="brand-mark-light" src="./assets/app-icon-light.png" alt="Nexora" width="20" height="20" style="border-radius:5px" />
-                  <span>Nexora</span>
+                  <div class="wb-app-brand">
+                    <img class="brand-mark-dark" src="./assets/app-icon.png" alt="Nexora" width="18" height="18" style="border-radius:4px" />
+                    <img class="brand-mark-light" src="./assets/app-icon-light.png" alt="Nexora" width="18" height="18" style="border-radius:4px" />
+                    <span>Nexora</span>
+                  </div>
                 </div>
                 <div class="wb-nav-list">
                   <div class="wb-nav-group-label" data-i18n="wb.nav.overview">Overview</div>
                   <button type="button" class="wb-nav-item active" data-wb-target="dashboard"><span data-i18n="wb.nav.dash">Dashboard</span></button>
                   <div class="wb-nav-group-label" data-i18n="wb.nav.routing">Routing</div>
                   <button type="button" class="wb-nav-item" data-wb-target="proxies"><span data-i18n="wb.nav.proxies">Proxies &amp; Subs</span><span class="wb-nav-badge">99</span></button>
-                  <button type="button" class="wb-nav-item" data-wb-target="logs"><span data-i18n="wb.nav.rules">Rules</span><span class="wb-nav-badge">519</span></button>
+                  <button type="button" class="wb-nav-item" data-wb-target="rules"><span data-i18n="wb.nav.rules">Rules</span><span class="wb-nav-badge">519</span></button>
                   <div class="wb-nav-group-label" data-i18n="wb.nav.audit">Audit &amp; Capture</div>
                   <button type="button" class="wb-nav-item" data-wb-target="logs"><span data-i18n="wb.nav.logs">Routing Logs</span><span class="wb-nav-badge">1.3k</span></button>
                   <button type="button" class="wb-nav-item" data-wb-target="mitm"><span data-i18n="wb.nav.mitm">Capture &amp; MITM</span></button>
@@ -198,14 +199,51 @@
                   </div>
                 </div>
 
-                <!-- Pane 3: Routing Logs -->
+                <!-- Pane 3: Rules & Native MRS -->
+                <div class="wb-pane" data-wb-pane="rules">
+                  <div class="wb-card">
+                    <div class="wb-card-head">
+                      <span data-i18n="wb.rules.title">Priority Rules &amp; Native .mrs Sets</span>
+                      <button type="button" class="mini-action-btn" id="wbRefreshMrsBtn" data-i18n="wb.rules.refresh">Refresh All MRS</button>
+                    </div>
+                    <div class="wb-row-list">
+                      <div class="wb-row">
+                        <span class="mono">RULE-SET, ai_proxy_mrs</span>
+                        <span class="proto-tag is-reality">.mrs · 1,284</span>
+                        <span class="mono" style="color:var(--accent)">Proxy</span>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">DOMAIN-SUFFIX, anthropic.com</span>
+                        <span class="proto-tag is-anytls">Pinned Top</span>
+                        <span class="mono" style="color:var(--accent)">JP-Reality-01</span>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">IP-CIDR, 192.168.0.0/16, no-resolve</span>
+                        <span class="proto-tag">inline</span>
+                        <span class="mono" style="color:var(--green)">DIRECT</span>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">RULE-SET, ads_mrs</span>
+                        <span class="proto-tag is-reject">.mrs · 42,910</span>
+                        <span class="mono" style="color:var(--red)">REJECT</span>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">MATCH</span>
+                        <span class="proto-tag">Fallback</span>
+                        <span class="mono" style="color:var(--accent)">Auto Select</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 4: Routing Logs -->
                 <div class="wb-pane" data-wb-pane="logs">
                   <div class="wb-card">
                     <div class="wb-card-head">
                       <span data-i18n="wb.logs.title">Live Routing Event Stream</span>
                       <span class="mono" style="font-size:11px;color:var(--text-muted)" data-i18n="wb.logs.hint">Click + Rule to prepend and deduplicate top-down rule</span>
                     </div>
-                    <div class="wb-row-list">
+                    <div class="wb-row-list wb-scroll-list">
                       <div class="wb-row">
                         <span class="mono">claude · https://api.anthropic.com/v1/messages</span>
                         <button type="button" class="mini-action-btn" data-add-rule="*.anthropic.com -> Proxy">+ *.anthropic.com</button>
@@ -221,6 +259,14 @@
                       <div class="wb-row">
                         <span class="mono">Chrome · ads.doubleclick.net:443</span>
                         <button type="button" class="mini-action-btn" data-add-rule="ads.doubleclick.net -> REJECT">+ REJECT</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">Cursor · https://api.github.com/graphql</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="github.com -> Proxy">+ github.com</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">Xcode · swcdn.apple.com:443</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="swcdn.apple.com -> DIRECT">+ DIRECT</button>
                       </div>
                     </div>
                   </div>
