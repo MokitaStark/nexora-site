@@ -108,9 +108,72 @@
     btn.addEventListener("click", () => activateWorkbenchPane(btn.getAttribute("data-wb-target")));
   });
 
+  // Live Signal Topology Route Selector & Workbench Sync
+  const topoChips = document.querySelectorAll("[data-topo-route]");
+  const topoBranches = document.querySelectorAll("[data-topo-branch]");
+  const topoPackets = document.querySelectorAll("[data-topo-packet]");
+  const topoNodes = document.querySelectorAll("[data-topo-node]");
+  const topoReadout = document.getElementById("topoReadout");
+
+  const topoReadoutMap = {
+    en: {
+      all: "ACTIVE PATH: All 4 signal routes online · Explicit rules & .mrs always evaluated first",
+      reality: "ACTIVE PATH: Cursor -> RULE-SET ai_proxy_mrs (0.02ms) -> VLESS REALITY Vision (42ms)",
+      anytls: "ACTIVE PATH: utun L3 -> PROCESS-NAME dev (0.03ms) -> AnyTLS UoT v2 Pool (36ms)",
+      ss22: "ACTIVE PATH: Mixed :2333 -> GEOIP/MATCH Fallback -> SS 2022 BLAKE3 EIH (58ms)",
+      direct: "ACTIVE PATH: curl 192.168.0.0/16 -> inline LAN CIDR (no-resolve) -> DIRECT Native (1ms)"
+    },
+    zh: {
+      all: "活跃路径: 4 条出站通道在线 · 自定义规则与 .mrs 规则集始终最先匹配",
+      reality: "活跃路径: Cursor -> RULE-SET ai_proxy_mrs (0.02ms) -> VLESS REALITY Vision (42ms)",
+      anytls: "活跃路径: utun L3 -> 进程规则匹配 (0.03ms) -> AnyTLS UoT v2 多路复用 (36ms)",
+      ss22: "活跃路径: Mixed :2333 -> 默认分流兜底 -> SS 2022 BLAKE3 EIH (58ms)",
+      direct: "活跃路径: curl 内网/直连 -> inline CIDR (no-resolve) -> 原生直连放行 (1ms)"
+    }
+  };
+
+  function setTopoRoute(route) {
+    if (!topoChips.length) return;
+    const isAll = !route || route === "all";
+    topoChips.forEach((chip) => {
+      chip.classList.toggle("active", chip.getAttribute("data-topo-route") === (isAll ? "all" : route));
+    });
+    topoBranches.forEach((pathEl) => {
+      const match = isAll || pathEl.getAttribute("data-topo-branch") === route;
+      pathEl.classList.toggle("is-active", match);
+      pathEl.classList.toggle("is-dim", !match);
+    });
+    topoPackets.forEach((pktEl) => {
+      const match = isAll || pktEl.getAttribute("data-topo-packet") === route;
+      pktEl.classList.toggle("is-dim", !match);
+    });
+    topoNodes.forEach((nodeEl) => {
+      const match = isAll || nodeEl.getAttribute("data-topo-node") === route;
+      nodeEl.classList.toggle("is-dim", !match);
+    });
+    if (topoReadout) {
+      const loc = currentLocale();
+      topoReadout.textContent = (topoReadoutMap[loc] || topoReadoutMap.en)[isAll ? "all" : route];
+    }
+  }
+
+  topoChips.forEach((chip) => {
+    chip.addEventListener("click", () => setTopoRoute(chip.getAttribute("data-topo-route")));
+  });
+  topoNodes.forEach((nodeEl) => {
+    nodeEl.addEventListener("click", () => setTopoRoute(nodeEl.getAttribute("data-topo-node")));
+  });
+
   // Five-Mode Segmented Control in Workbench Preview
   const segBtns = document.querySelectorAll("[data-routing-mode]");
   const statusModeText = document.getElementById("wbStatusMode");
+  const modeToTopo = {
+    split: "all",
+    proxy: "ss22",
+    global: "reality",
+    tun: "anytls",
+    direct: "direct"
+  };
   const modeHints = {
     en: {
       split: "Split · Rules First",
@@ -133,6 +196,7 @@
       segBtns.forEach((b) => b.classList.toggle("active", b === btn));
       const loc = currentLocale();
       if (statusModeText) statusModeText.textContent = (modeHints[loc] || modeHints.en)[mode] || mode;
+      if (modeToTopo[mode]) setTopoRoute(modeToTopo[mode]);
       showToast(loc === "zh" ? `已切换核心调度模式：${btn.textContent.trim()}` : `Switched core mode: ${btn.textContent.trim()}`);
     });
   });
@@ -322,6 +386,16 @@
         const badge = card.querySelector(".dl-detected-badge");
         if (badge) badge.hidden = false;
       }
+    }
+
+    const copyVerifyBtn = document.getElementById("dlCopyVerifyBtn");
+    const verifyCmdEl = document.getElementById("dlVerifyCmd");
+    if (copyVerifyBtn && verifyCmdEl) {
+      copyVerifyBtn.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(verifyCmdEl.textContent.trim()); } catch { /* ignore */ }
+        const loc = currentLocale();
+        showToast(loc === "zh" ? "已复制 SHA-256 校验命令" : "Copied SHA-256 verify command");
+      });
     }
 
     fetch("/api/latest-release")

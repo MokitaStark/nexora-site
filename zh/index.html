@@ -16,11 +16,12 @@
   <meta property="og:description" content="Nexora 是基于 Go 与原生组件打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS 与原生 .mrs 二进制规则集。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-4" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-radar-sweep" aria-hidden="true"></div>
   <div class="page-grain" aria-hidden="true"></div>
 
   <div class="navbar-wrap">
@@ -63,6 +64,10 @@
     <section class="hero">
       <div class="container">
         <div class="hero-header">
+          <div class="hero-telemetry-meta">
+            <span class="topo-pulse-dot" aria-hidden="true"></span>
+            <span>SYS.CORE // GO 1.27 · IN-PROCESS · MIXED :2333</span>
+          </div>
           <a class="release-pill" href="/zh/download">
             <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 预览版</span>
             <span data-i18n="hero.pill.text">自研 Go 原生内核 · SS 2022 + VLESS REALITY + AnyTLS + 原生 MRS</span>
@@ -85,6 +90,101 @@
             <span><span class="dot"></span><span data-i18n="hero.m.2">9 大自研出站协议</span></span>
             <span><span class="dot"></span><span data-i18n="hero.m.3">TCP/UDP + utun / WinTun</span></span>
             <span><span class="dot"></span><span data-i18n="hero.m.4">兼容 Clash / .mrs / Shadowrocket</span></span>
+          </div>
+        </div>
+
+        <div class="bezel-shell topo-stage">
+          <div class="topo-shell">
+            <div class="topo-head">
+              <div class="topo-title-group">
+                <span class="topo-pulse-dot" aria-hidden="true"></span>
+                <span data-i18n="topo.label">NOC 信号链路拓扑 · 127.0.0.1:2333</span>
+              </div>
+              <div class="topo-chip-row" role="group" aria-label="Signal Route Selector">
+                <button type="button" class="topo-chip active" data-topo-route="all" data-i18n="topo.all">全链路</button>
+                <button type="button" class="topo-chip" data-topo-route="reality">VLESS REALITY</button>
+                <button type="button" class="topo-chip" data-topo-route="anytls">AnyTLS</button>
+                <button type="button" class="topo-chip" data-topo-route="ss22">SS 2022</button>
+                <button type="button" class="topo-chip" data-topo-route="direct">DIRECT</button>
+              </div>
+            </div>
+
+            <div class="topo-svg-wrap">
+              <svg class="topo-svg" viewBox="0 0 880 184" role="img" aria-label="Nexora live routing signal topology">
+                <!-- Trunk -->
+                <path class="topo-flow-line is-active" d="M186,92 L296,92" stroke="var(--accent)" stroke-width="2" />
+                <circle class="topo-packet" r="3.5" fill="var(--accent)">
+                  <animateMotion dur="1.35s" repeatCount="indefinite" path="M186,92 L296,92" />
+                </circle>
+
+                <!-- Branches -->
+                <path class="topo-flow-line is-active" data-topo-branch="reality" d="M506,92 C558,92 562,27 612,27" stroke="var(--accent-2)" stroke-width="1.8" />
+                <circle class="topo-packet" data-topo-packet="reality" r="3.2" fill="var(--accent-2)">
+                  <animateMotion dur="1.75s" repeatCount="indefinite" path="M506,92 C558,92 562,27 612,27" />
+                </circle>
+
+                <path class="topo-flow-line is-active" data-topo-branch="anytls" d="M506,92 C558,92 562,71 612,71" stroke="var(--accent)" stroke-width="1.8" />
+                <circle class="topo-packet" data-topo-packet="anytls" r="3.2" fill="var(--accent)">
+                  <animateMotion dur="1.55s" repeatCount="indefinite" path="M506,92 C558,92 562,71 612,71" />
+                </circle>
+
+                <path class="topo-flow-line is-active" data-topo-branch="ss22" d="M506,92 C558,92 562,115 612,115" stroke="#38bdf8" stroke-width="1.8" />
+                <circle class="topo-packet" data-topo-packet="ss22" r="3.2" fill="#38bdf8">
+                  <animateMotion dur="1.95s" repeatCount="indefinite" path="M506,92 C558,92 562,115 612,115" />
+                </circle>
+
+                <path class="topo-flow-line is-active" data-topo-branch="direct" d="M506,92 C558,92 562,159 612,159" stroke="var(--green)" stroke-width="1.6" />
+                <circle class="topo-packet" data-topo-packet="direct" r="3" fill="var(--green)">
+                  <animateMotion dur="1.3s" repeatCount="indefinite" path="M506,92 C558,92 562,159 612,159" />
+                </circle>
+
+                <!-- Left Inbound Box -->
+                <g>
+                  <rect x="10" y="52" width="176" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--hairline-strong)" />
+                  <text x="98" y="79" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">INBOUND / TUN</text>
+                  <text x="98" y="101" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="600">utun + WinTun</text>
+                  <text x="98" y="119" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="var(--font-mono)">Mixed :2333</text>
+                </g>
+
+                <!-- Center Engine Box -->
+                <g>
+                  <rect x="296" y="38" width="210" height="108" rx="12" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.5" />
+                  <text x="401" y="66" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="var(--font-mono)" font-weight="600">MRS TRIE ENGINE</text>
+                  <text x="401" y="92" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="650">LOUDS · 0.02 ms</text>
+                  <text x="401" y="115" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-family="var(--font-mono)">44,194 rules · First</text>
+                </g>
+
+                <!-- Right Outbound Protocol Nodes -->
+                <g class="topo-node-box" data-topo-node="reality">
+                  <rect x="612" y="10" width="256" height="34" rx="8" fill="var(--bg-surface)" stroke="var(--hairline-strong)" />
+                  <text x="626" y="31" fill="var(--accent-2)" font-size="12" font-family="var(--font-mono)" font-weight="600">VLESS REALITY · Vision</text>
+                  <text x="854" y="31" text-anchor="end" fill="var(--green)" font-size="12" font-family="var(--font-mono)">42ms</text>
+                </g>
+
+                <g class="topo-node-box" data-topo-node="anytls">
+                  <rect x="612" y="54" width="256" height="34" rx="8" fill="var(--bg-surface)" stroke="var(--hairline-strong)" />
+                  <text x="626" y="75" fill="var(--accent)" font-size="12" font-family="var(--font-mono)" font-weight="600">AnyTLS · UoT v2</text>
+                  <text x="854" y="75" text-anchor="end" fill="var(--green)" font-size="12" font-family="var(--font-mono)">36ms</text>
+                </g>
+
+                <g class="topo-node-box" data-topo-node="ss22">
+                  <rect x="612" y="98" width="256" height="34" rx="8" fill="var(--bg-surface)" stroke="var(--hairline-strong)" />
+                  <text x="626" y="119" fill="#38bdf8" font-size="12" font-family="var(--font-mono)" font-weight="600">SS 2022 · BLAKE3 EIH</text>
+                  <text x="854" y="119" text-anchor="end" fill="var(--green)" font-size="12" font-family="var(--font-mono)">58ms</text>
+                </g>
+
+                <g class="topo-node-box" data-topo-node="direct">
+                  <rect x="612" y="142" width="256" height="34" rx="8" fill="var(--bg-surface)" stroke="var(--hairline-strong)" />
+                  <text x="626" y="163" fill="var(--green)" font-size="12" font-family="var(--font-mono)" font-weight="600">DIRECT · LAN / CN</text>
+                  <text x="854" y="163" text-anchor="end" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">1ms</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="topo-foot">
+              <span class="topo-readout" id="topoReadout" data-i18n="topo.foot.default">活跃路径: 4 条出站通道在线 · 自定义规则与 .mrs 规则集始终最先匹配</span>
+              <span>DOWN 42.6 MB/s · UP 1.9 MB/s · 0 EXTERNAL CORES</span>
+            </div>
           </div>
         </div>
 
@@ -496,7 +596,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/i18n-data.js?v=20261202-4"></script>
+  <script src="/app.js?v=20261202-4"></script>
 </body>
 </html>

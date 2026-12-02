@@ -48,6 +48,11 @@ window.NEXORA_I18N = {
     "hero.m.3": "TCP + UDP + WinTun & macOS utun",
     "hero.m.4": "Native .mrs & Shadowrocket compatible",
 
+    "topo.label": "NOC SIGNAL TOPOLOGY · 127.0.0.1:2333",
+    "topo.all": "All Paths",
+    "topo.foot.default": "ACTIVE PATH: All 4 signal routes online · Explicit rules & .mrs always evaluated first",
+    "topo.proto.banner": "SIGNAL TRANSPORT PIPELINE · IN-PROCESS GO STACK",
+
     "wb.mode.dash": "Telemetry & Modes",
     "wb.mode.proxies": "Subscriptions & Nodes",
     "wb.mode.rules": "Rules & MRS",
@@ -188,6 +193,9 @@ window.NEXORA_I18N = {
     "dl.btn.releases": "Open GitHub Releases",
     "dl.btn.docs": "Read Setup Guide",
     "dl.detected": "Recommended for your device",
+    "dl.spec.bar": "GO 1.27 IN-PROCESS · 0 EXTERNAL CORES · MIXED :2333 · SHA-256 VERIFIED",
+    "dl.verify.title": "Verify Release Package Integrity (SHA-256)",
+    "dl.verify.copy": "Copy Verify Command",
 
     "proto.ss22.feat": "SIP022 / SIP023 (2022-blake3-aes-128/256-gcm, chacha20), replay window check, request salt binding, multi-user EIH",
     "proto.vless.feat": "XTLS Vision (raw/tcp), REALITY (X25519 + uTLS + ShortID), ALPN h2 for gRPC",
@@ -243,6 +251,11 @@ window.NEXORA_I18N = {
     "hero.m.2": "9 大自研出站协议",
     "hero.m.3": "TCP/UDP + utun / WinTun",
     "hero.m.4": "兼容 Clash / .mrs / Shadowrocket",
+
+    "topo.label": "NOC 信号链路拓扑 · 127.0.0.1:2333",
+    "topo.all": "全链路",
+    "topo.foot.default": "活跃路径: 4 条出站通道在线 · 自定义规则与 .mrs 规则集始终最先匹配",
+    "topo.proto.banner": "信号传输与加密流水线 · 单进程原生 Go 协议栈",
 
     "wb.mode.dash": "遥测与五模式",
     "wb.mode.proxies": "订阅与节点",
@@ -384,6 +397,9 @@ window.NEXORA_I18N = {
     "dl.btn.releases": "前往 GitHub Releases",
     "dl.btn.docs": "查看安装与上手文档",
     "dl.detected": "已为您匹配当前平台",
+    "dl.spec.bar": "GO 1.27 单进程自研 · 0 外部内核进程 · MIXED :2333 · SHA-256 校验",
+    "dl.verify.title": "校验安装包完整性（SHA-256）",
+    "dl.verify.copy": "复制校验命令",
 
     "proto.ss22.feat": "完整 SIP022 / SIP023（2022-blake3-aes-128/256-gcm、chacha20），±30s 防重放窗口，请求盐绑定校验与多用户 EIH",
     "proto.vless.feat": "XTLS Vision 流控（raw/tcp）、REALITY（X25519 + uTLS 指纹 + ShortID）、gRPC 自动协商 ALPN h2",

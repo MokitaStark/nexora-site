@@ -11,6 +11,7 @@
 <body data-page="download">
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-radar-sweep" aria-hidden="true"></div>
   <div class="page-grain" aria-hidden="true"></div>
 
   <div class="navbar-wrap">
@@ -55,6 +56,14 @@
 
     <section class="section">
       <div class="container">
+        <div class="dl-spec-strip">
+          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--accent)">
+            <span class="topo-pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="dl.spec.bar">GO 1.27 IN-PROCESS · 0 EXTERNAL CORES · MIXED :2333 · SHA-256 VERIFIED</span>
+          </span>
+          <span>MokitaStark/nexora-releases</span>
+        </div>
+
         <div class="bezel-shell" style="margin-bottom:24px">
           <div class="sim-box" style="padding:16px 20px">
             <span style="font-size:13.5px;color:var(--text-secondary)" data-i18n="dl.note">Preview note</span>
@@ -63,53 +72,85 @@
 
         <div class="dl-grid">
           <article class="dl-card" id="dl-mac-arm64">
+            <div class="dl-index-code">[01] darwin_arm64 · .dmg / .app</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.mac_arm.title">macOS · Apple Silicon (arm64)</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
             </div>
-            <div class="dl-card-meta">darwin_arm64 · .dmg / .app · macOS 13.0+</div>
+            <div class="dl-card-meta">macOS 13.0+ · Apple M1-M4 Series</div>
             <p class="cell-desc" data-i18n="dl.mac_arm.desc">Apple Silicon Macs</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">utun L3</span>
+              <span class="feature-pill">Keychain CA</span>
+              <span class="feature-pill">Native MRS</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
               <a class="btn btn-secondary btn-sm" href="./docs.html" data-i18n="dl.btn.docs">Read Setup Guide</a>
             </div>
           </article>
 
           <article class="dl-card" id="dl-mac-x64">
+            <div class="dl-index-code">[02] darwin_x64 · .dmg / .app</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.mac_x64.title">macOS · Intel (x64)</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
             </div>
-            <div class="dl-card-meta">darwin_x64 · .dmg / .app · macOS 13.0+</div>
+            <div class="dl-card-meta">macOS 13.0+ · x86_64 Architecture</div>
             <p class="cell-desc" data-i18n="dl.mac_x64.desc">Intel Macs</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">PAC Bypass</span>
+              <span class="feature-pill">System Proxy</span>
+              <span class="feature-pill">HTTPS MITM</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
             </div>
           </article>
 
           <article class="dl-card" id="dl-win-x64">
+            <div class="dl-index-code">[03] windows_x64 · .exe</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.win_x64.title">Windows · x64 (64-bit)</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
             </div>
-            <div class="dl-card-meta">windows_x64 · .exe · Windows 10/11</div>
+            <div class="dl-card-meta">Windows 10 / 11 · x86_64</div>
             <p class="cell-desc" data-i18n="dl.win_x64.desc">Windows x64 PCs</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">WinTun NIC</span>
+              <span class="feature-pill">PAC Bypass</span>
+              <span class="feature-pill">SS 2022 / REALITY</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
             </div>
           </article>
 
           <article class="dl-card" id="dl-win-arm64">
+            <div class="dl-index-code">[04] windows_arm64 · .exe</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.win_arm.title">Windows · ARM64</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
             </div>
-            <div class="dl-card-meta">windows_arm64 · .exe · Windows 11 ARM</div>
+            <div class="dl-card-meta">Windows 11 ARM · Snapdragon</div>
             <p class="cell-desc" data-i18n="dl.win_arm.desc">Windows ARM64 PCs</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">ARM64 Native</span>
+              <span class="feature-pill">Multi-Hop Chains</span>
+              <span class="feature-pill">Native MRS</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
             </div>
           </article>
+        </div>
+
+        <div class="dl-verify-box">
+          <div class="dl-verify-head">
+            <span data-i18n="dl.verify.title">Verify Release Package Integrity (SHA-256)</span>
+            <button type="button" class="mini-action-btn" id="dlCopyVerifyBtn" data-i18n="dl.verify.copy">Copy Verify Command</button>
+          </div>
+          <pre class="code-block" id="dlVerifyCmd">shasum -a 256 Nexora-v{ver}-*.dmg &amp;&amp; diff -u Nexora-v{ver}-checksums.txt -</pre>
         </div>
       </div>
     </section>

@@ -16,11 +16,12 @@
   <meta property="og:description" content="获取 Nexora 官方跨平台桌面端安装包，覆盖 macOS（Apple Silicon / Intel）与 Windows（x64 / ARM64 含 WinTun 驱动支持）。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-4" />
 </head>
 <body data-page="download">
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-radar-sweep" aria-hidden="true"></div>
   <div class="page-grain" aria-hidden="true"></div>
 
   <div class="navbar-wrap">
@@ -65,6 +66,14 @@
 
     <section class="section">
       <div class="container">
+        <div class="dl-spec-strip">
+          <span style="display:inline-flex;align-items:center;gap:8px;color:var(--accent)">
+            <span class="topo-pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="dl.spec.bar">GO 1.27 单进程自研 · 0 外部内核进程 · MIXED :2333 · SHA-256 校验</span>
+          </span>
+          <span>MokitaStark/nexora-releases</span>
+        </div>
+
         <div class="bezel-shell" style="margin-bottom:24px">
           <div class="sim-box" style="padding:16px 20px">
             <span style="font-size:13.5px;color:var(--text-secondary)" data-i18n="dl.note">说明：当前处于 v0.1.0 公开预览准备期，签名的 .dmg / .exe 安装包构建上传后将直接显示于 GitHub Releases 下载页。</span>
@@ -73,53 +82,85 @@
 
         <div class="dl-grid">
           <article class="dl-card" id="dl-mac-arm64">
+            <div class="dl-index-code">[01] darwin_arm64 · .dmg / .app</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.mac_arm.title">macOS · Apple Silicon (arm64)</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
             </div>
-            <div class="dl-card-meta">darwin_arm64 · .dmg / .app · macOS 13.0+</div>
+            <div class="dl-card-meta">macOS 13.0+ · Apple M1-M4 Series</div>
             <p class="cell-desc" data-i18n="dl.mac_arm.desc">适用于搭载 M1 至 M4 芯片且运行 macOS 13.0+ 的 Mac，内置原生 utun 与钥匙串证书引导。</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">utun L3</span>
+              <span class="feature-pill">Keychain CA</span>
+              <span class="feature-pill">Native MRS</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
               <a class="btn btn-secondary btn-sm" href="/zh/docs" data-i18n="dl.btn.docs">查看安装与上手文档</a>
             </div>
           </article>
 
           <article class="dl-card" id="dl-mac-x64">
+            <div class="dl-index-code">[02] darwin_x64 · .dmg / .app</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.mac_x64.title">macOS · Intel (x64)</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
             </div>
-            <div class="dl-card-meta">darwin_x64 · .dmg / .app · macOS 13.0+</div>
+            <div class="dl-card-meta">macOS 13.0+ · x86_64 Architecture</div>
             <p class="cell-desc" data-i18n="dl.mac_x64.desc">适用于 Intel x86_64 架构 Mac（macOS 13.0+），完整支持 PAC 智能旁路、系统代理与 MITM。</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">PAC Bypass</span>
+              <span class="feature-pill">System Proxy</span>
+              <span class="feature-pill">HTTPS MITM</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
             </div>
           </article>
 
           <article class="dl-card" id="dl-win-x64">
+            <div class="dl-index-code">[03] windows_x64 · .exe</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.win_x64.title">Windows · x64 (64 位)</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
             </div>
-            <div class="dl-card-meta">windows_x64 · .exe · Windows 10/11</div>
+            <div class="dl-card-meta">Windows 10 / 11 · x86_64</div>
             <p class="cell-desc" data-i18n="dl.win_x64.desc">适用于 Windows 10 / 11 桌面电脑，支持系统代理、PAC 旁路与 WinTun L3 虚拟网卡透明接管。</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">WinTun NIC</span>
+              <span class="feature-pill">PAC Bypass</span>
+              <span class="feature-pill">SS 2022 / REALITY</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
             </div>
           </article>
 
           <article class="dl-card" id="dl-win-arm64">
+            <div class="dl-index-code">[04] windows_arm64 · .exe</div>
             <div class="dl-card-head">
               <h2 class="dl-card-title" data-i18n="dl.win_arm.title">Windows · ARM64</h2>
               <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
             </div>
-            <div class="dl-card-meta">windows_arm64 · .exe · Windows 11 ARM</div>
+            <div class="dl-card-meta">Windows 11 ARM · Snapdragon</div>
             <p class="cell-desc" data-i18n="dl.win_arm.desc">专为 Snapdragon ARM64 笔记本编译的原生版本，完整携带协议内核与规则引擎。</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+            <div class="pill-row">
+              <span class="feature-pill">ARM64 Native</span>
+              <span class="feature-pill">Multi-Hop Chains</span>
+              <span class="feature-pill">Native MRS</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
               <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
             </div>
           </article>
+        </div>
+
+        <div class="dl-verify-box">
+          <div class="dl-verify-head">
+            <span data-i18n="dl.verify.title">校验安装包完整性（SHA-256）</span>
+            <button type="button" class="mini-action-btn" id="dlCopyVerifyBtn" data-i18n="dl.verify.copy">复制校验命令</button>
+          </div>
+          <pre class="code-block" id="dlVerifyCmd">shasum -a 256 Nexora-v0.1.0-*.dmg &amp;&amp; diff -u Nexora-v0.1.0-checksums.txt -</pre>
         </div>
       </div>
     </section>
@@ -138,7 +179,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/i18n-data.js?v=20261202-4"></script>
+  <script src="/app.js?v=20261202-4"></script>
 </body>
 </html>
