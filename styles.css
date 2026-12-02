@@ -1415,6 +1415,80 @@ p code, li code, .cell-desc code {
   font-size: 13px;
 }
 
+.nsgo-inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.nsgo-inline-link:hover { color: var(--accent-2); }
+
+.compat-link { cursor: pointer; }
+.compat-link:hover { border-color: var(--accent-border); color: var(--accent); }
+
+.nsgo-card {
+  position: relative;
+  border-radius: calc(var(--r-xl) - 7px);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(var(--accent-2-rgb), 0.11), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(var(--accent-rgb), 0.10), transparent 55%),
+    var(--bg-surface);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.nsgo-card::before,
+.nsgo-card::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: 0.58;
+}
+
+.nsgo-card::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1.5px solid var(--accent);
+  border-left: 1.5px solid var(--accent);
+}
+
+.nsgo-card::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1.5px solid var(--accent-2);
+  border-right: 1.5px solid var(--accent-2);
+}
+
+.nsgo-content { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.nsgo-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.nsgo-stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.nsgo-layer {
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--hairline);
+  background: var(--bg-code);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nsgo-layer.is-highlight {
+  border-color: var(--accent-border);
+  background: radial-gradient(circle at 0% 50%, rgba(var(--accent-rgb), 0.12), transparent 70%), var(--bg-code);
+}
+
+.nsgo-layer-k { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.05em; }
+.nsgo-layer-t { font-size: 14px; font-weight: 620; color: var(--text-primary); }
+.nsgo-layer-d { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); }
+
 .footer-inner {
   display: flex;
   align-items: center;
@@ -1451,7 +1525,8 @@ p code, li code, .cell-desc code {
    ========================================================================== */
 @media (max-width: 960px) {
   .workbench-window { grid-template-columns: 192px minmax(0, 1fr); }
-  .wb-cards-2, .dl-grid, .docs-grid { grid-template-columns: minmax(0, 1fr); }
+  .wb-cards-2, .dl-grid, .docs-grid, .nsgo-card { grid-template-columns: minmax(0, 1fr); }
+  .nsgo-card { padding: 22px; gap: 20px; }
   .wb-node-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec-stat:nth-child(2n) { border-right: none; }

@@ -16,7 +16,7 @@
   <meta property="og:description" content="Nexora 是基于 Go 与原生组件打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS 与原生 .mrs 二进制规则集。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-4" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -66,7 +66,7 @@
         <div class="hero-header">
           <div class="hero-telemetry-meta">
             <span class="topo-pulse-dot" aria-hidden="true"></span>
-            <span>SYS.CORE // GO 1.27 · IN-PROCESS · MIXED :2333</span>
+            <span>SYS.CORE // GO 1.27 + <a class="nsgo-inline-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo</a> NATIVE UI · IN-PROCESS · MIXED :2333</span>
           </div>
           <a class="release-pill" href="/zh/download">
             <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 预览版</span>
@@ -431,6 +431,7 @@
         <div class="container">
           <p class="compat-heading" data-i18n="compat.heading">原生兼容主流订阅格式、二进制规则生态与系统接管机制</p>
           <div class="compat-groups">
+            <a class="compat-item compat-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer" data-i18n-html="compat.nsgo"><strong>nsgo</strong> 原生 UI + Go 驱动 ↗</a>
             <span class="compat-item" data-i18n-html="compat.1"><strong>Clash / Mihomo</strong> YAML 与 <code>.mrs</code></span>
             <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code> 与 <code>.sgmodule</code></span>
             <span class="compat-item" data-i18n-html="compat.3"><strong>SIP022 / SIP023</strong> SS 2022 含 EIH</span>
@@ -505,6 +506,47 @@
               <span class="feature-pill">Wi-Fi Scenes</span>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="nsgo">
+      <div class="container">
+        <div class="bezel-shell">
+          <div class="nsgo-card">
+            <div class="nsgo-content">
+              <span class="eyebrow" data-i18n="nsgo.eyebrow">原生 UI 引擎 · 基于 NSGO + GO 构建</span>
+              <h2 class="section-title" style="margin-bottom:0" data-i18n="nsgo.title">告别 Electron，用 Go + nsgo 直驱系统原生界面。</h2>
+              <p class="section-desc" data-i18n="nsgo.desc">Nexora 前端界面与底层网络内核均基于 Go + nsgo 原生构建：通过 Go 响应式 Signal、Memo 与 Flexbox 布局直接绘制 macOS 与 Windows 原生系统控件，UI 与代理内核共享同一进程内存，彻底摆脱 Chromium 内存开销与跨进程 IPC 延迟。</p>
+              <div class="pill-row">
+                <span class="feature-pill">nsgo v0.4</span>
+                <span class="feature-pill">Go Signals &amp; Memos</span>
+                <span class="feature-pill">Zero Chromium</span>
+                <span class="feature-pill">AppKit / Win32 Native</span>
+              </div>
+              <div class="nsgo-actions">
+                <a class="btn btn-primary btn-sm" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer" data-i18n="nsgo.cta.site">访问 nsgo.dev 官网 ↗</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/nsgo-dev/nsgo" target="_blank" rel="noopener noreferrer" data-i18n="nsgo.cta.github">查看 nsgo GitHub ↗</a>
+              </div>
+            </div>
+            <div class="nsgo-stack">
+              <div class="nsgo-layer is-highlight">
+                <span class="nsgo-layer-k" data-i18n="nsgo.l1.k">01 · NSGO 原生 UI 引擎</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l1.t">纯 Go Signal、Memo 与 Flexbox 布局</span>
+                <span class="nsgo-layer-d" data-i18n="nsgo.l1.d">直接渲染 macOS / Windows 原生系统控件，零 WebView 与浏览器壳</span>
+              </div>
+              <div class="nsgo-layer">
+                <span class="nsgo-layer-k" data-i18n="nsgo.l2.k">02 · 零 IPC 桥接开销</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l2.t">界面层与代理内核同进程直连</span>
+                <span class="nsgo-layer-d" data-i18n="nsgo.l2.d">实时网速遥测、分流日志流与 MITM 抓包通过内存信号直接刷新</span>
+              </div>
+              <div class="nsgo-layer">
+                <span class="nsgo-layer-k" data-i18n="nsgo.l3.k">03 · 全自研 Go 网络内核</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">9 大协议 · 原生 .mrs · TUN 虚拟网卡</span>
+                <span class="nsgo-layer-d" data-i18n="nsgo.l3.d">单一可执行文件，冷启动极速响应、极低内存占用</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -585,18 +627,19 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span data-i18n="footer.copy">Nexora 跨平台桌面网络工作台 · 基于 Go 原生构建</span>
+      <span data-i18n="footer.copy">Nexora 跨平台桌面网络工作台 · 基于 Go + nsgo 原生构建</span>
       <div class="footer-links">
         <a href="/zh/protocols" data-i18n="footer.protocols">协议矩阵</a>
         <a href="/zh/docs" data-i18n="footer.docs">使用文档</a>
         <a href="/zh/download" data-i18n="footer.download">下载</a>
         <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo.dev ↗</a>
         <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve 产品家族 (usereeve.si)</a>
       </div>
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-4"></script>
-  <script src="/app.js?v=20261202-4"></script>
+  <script src="/i18n-data.js?v=20261202-5"></script>
+  <script src="/app.js?v=20261202-5"></script>
 </body>
 </html>

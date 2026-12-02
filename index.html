@@ -16,7 +16,7 @@
   <meta property="og:description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, native .mrs rule-sets, and zero-external-core execution." />
   <meta property="og:locale" content="en_US" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-4" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -66,7 +66,7 @@
         <div class="hero-header">
           <div class="hero-telemetry-meta">
             <span class="topo-pulse-dot" aria-hidden="true"></span>
-            <span>SYS.CORE // GO 1.27 · IN-PROCESS · MIXED :2333</span>
+            <span>SYS.CORE // GO 1.27 + <a class="nsgo-inline-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo</a> NATIVE UI · IN-PROCESS · MIXED :2333</span>
           </div>
           <a class="release-pill" href="/download">
             <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 Preview</span>
@@ -431,6 +431,7 @@
         <div class="container">
           <p class="compat-heading" data-i18n="compat.heading">Drop-in compatibility across subscriptions, formats, and system takeover layers</p>
           <div class="compat-groups">
+            <a class="compat-item compat-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer" data-i18n-html="compat.nsgo"><strong>nsgo</strong> Native UI + Go ↗</a>
             <span class="compat-item" data-i18n-html="compat.1"><strong>Clash / Mihomo</strong> YAML & <code>.mrs</code></span>
             <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code> & <code>.sgmodule</code></span>
             <span class="compat-item" data-i18n-html="compat.3"><strong>SIP022 / SIP023</strong> SS 2022 + EIH</span>
@@ -505,6 +506,47 @@
               <span class="feature-pill">Wi-Fi Scenes</span>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered" id="nsgo">
+      <div class="container">
+        <div class="bezel-shell">
+          <div class="nsgo-card">
+            <div class="nsgo-content">
+              <span class="eyebrow" data-i18n="nsgo.eyebrow">NATIVE UI ENGINE · POWERED BY NSGO + GO</span>
+              <h2 class="section-title" style="margin-bottom:0" data-i18n="nsgo.title">Zero Electron. Real native views driven directly by Go.</h2>
+              <p class="section-desc" data-i18n="nsgo.desc">Nexora is built from the ground up with Go and nsgo: reactive signals, memos, and flexbox layout render straight to native macOS and Windows controls in the same Go process as the proxy core, eliminating Chromium bloat and IPC latency.</p>
+              <div class="pill-row">
+                <span class="feature-pill">nsgo v0.4</span>
+                <span class="feature-pill">Go Signals &amp; Memos</span>
+                <span class="feature-pill">Zero Chromium</span>
+                <span class="feature-pill">AppKit / Win32 Native</span>
+              </div>
+              <div class="nsgo-actions">
+                <a class="btn btn-primary btn-sm" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer" data-i18n="nsgo.cta.site">Explore nsgo.dev ↗</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/nsgo-dev/nsgo" target="_blank" rel="noopener noreferrer" data-i18n="nsgo.cta.github">nsgo on GitHub ↗</a>
+              </div>
+            </div>
+            <div class="nsgo-stack">
+              <div class="nsgo-layer is-highlight">
+                <span class="nsgo-layer-k" data-i18n="nsgo.l1.k">01 · NSGO NATIVE UI</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l1.t">Signals, Memos &amp; Flexbox in Go</span>
+                <span class="nsgo-layer-d" data-i18n="nsgo.l1.d">Real macOS &amp; Windows native views with zero WebView overhead</span>
+              </div>
+              <div class="nsgo-layer">
+                <span class="nsgo-layer-k" data-i18n="nsgo.l2.k">02 · ZERO IPC BRIDGE</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l2.t">UI &amp; Network Kernel Share One Process</span>
+                <span class="nsgo-layer-d" data-i18n="nsgo.l2.d">Live logs, speed telemetry &amp; MITM captures flow via in-memory signals</span>
+              </div>
+              <div class="nsgo-layer">
+                <span class="nsgo-layer-k" data-i18n="nsgo.l3.k">03 · SELF-BUILT GO CORE</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">9 Protocols · LOUDS .mrs · TUN</span>
+                <span class="nsgo-layer-d" data-i18n="nsgo.l3.d">Single native executable with instant startup and low RAM usage</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -585,18 +627,19 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span data-i18n="footer.copy">Nexora Desktop Network Workbench · Built in Go</span>
+      <span data-i18n="footer.copy">Nexora Desktop Network Workbench · Built with Go + nsgo</span>
       <div class="footer-links">
         <a href="/protocols" data-i18n="footer.protocols">Protocols</a>
         <a href="/docs" data-i18n="footer.docs">Docs</a>
         <a href="/download" data-i18n="footer.download">Download</a>
         <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo.dev ↗</a>
         <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve Family (usereeve.si)</a>
       </div>
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-4"></script>
-  <script src="/app.js?v=20261202-4"></script>
+  <script src="/i18n-data.js?v=20261202-5"></script>
+  <script src="/app.js?v=20261202-5"></script>
 </body>
 </html>
