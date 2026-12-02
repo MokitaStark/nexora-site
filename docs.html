@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · User Guide, Rules &amp; MITM Documentation</title>
-  <meta name="description" content="Learn how to get started with Nexora five-mode routing, subscription groups, one-click log rules, .mrs rule-sets, MITM certificates, and URL rewrites." />
+  <meta name="description" content="Learn how to get started with Nexora five-mode routing, QR image import, DoQ &amp; per-domain DNS routing, [Script] / [Map Local] / HAR 1.2 export, and MITM certificates." />
   <link rel="canonical" href="https://nexora.usereeve.si/docs" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/docs" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/docs" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/docs" />
   <meta property="og:title" content="Nexora · User Guide, Rules &amp; MITM Documentation" />
-  <meta property="og:description" content="Learn how to get started with Nexora five-mode routing, subscription groups, one-click log rules, .mrs rule-sets, MITM certificates, and URL rewrites." />
+  <meta property="og:description" content="Learn how to get started with Nexora five-mode routing, QR image import, DoQ &amp; per-domain DNS routing, [Script] / [Map Local] / HAR 1.2 export, and MITM certificates." />
   <meta property="og:locale" content="en_US" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
 </head>
 <body data-page="docs">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -81,11 +81,11 @@ export ALL_PROXY=socks5://127.0.0.1:2333</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c2.t">2. Subscriptions, Groups &amp; Collapsible Cards</h3>
-            <p data-i18n="docs.c2.p">Import Clash / Mihomo YAML, Shadowrocket .conf, Base64 subscriptions, or raw URIs (ss://, vless://, hysteria2://, anytls://, trojan://, vmess://). Left-rail cards fold/expand cleanly and display unsupported protocol reasons when present.</p>
+            <h3 data-i18n="docs.c2.t">2. Subscriptions, QR Scan &amp; Inline Node Edit</h3>
+            <p data-i18n="docs.c2.p">Import Clash YAML, Shadowrocket .conf/.sgmodule, Base64 subscriptions, local QR code images, or raw URIs (tuic://, wg://, ss://, vless://, hysteria2://, anytls://, trojan://, vmess://). Edit node parameters inline or generate share QR codes in one click.</p>
             <ul>
-              <li data-i18n-html="docs.c2.l1"><strong>Custom Groups</strong>: Pin select, url-test, fallback, or load-balance groups by regex filter or explicit nodes.</li>
-              <li data-i18n-html="docs.c2.l2"><strong>Protocol Badges</strong>: Nodes surface REALITY, Hysteria2, AnyTLS, SS 2022, gRPC, and HTTPUpgrade tags live.</li>
+              <li data-i18n-html="docs.c2.l1"><strong>QR Scan & Custom Groups</strong>: Decode PNG/JPG/GIF node QR codes directly and build regex-filtered or handpicked proxy groups.</li>
+              <li data-i18n-html="docs.c2.l2"><strong>Protocol Badges & Inline Edit</strong>: Surface TUIC v5, WireGuard, REALITY, Hy2, AnyTLS, and SS 2022 tags with live parameter editing.</li>
             </ul>
             <pre class="code-block">vless://uuid@edge.example.com:443?security=reality&amp;type=grpc&amp;serviceName=Gun#JP-gRPC</pre>
           </article>
@@ -99,18 +99,19 @@ IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c4.t">4. Native .mrs Binary Rule-Sets &amp; Settings Sync</h3>
-            <p data-i18n="docs.c4.p">Open Settings -&gt; Rule-Sets &amp; Config to manage Clash rule-providers and custom .mrs lists. URLs ending in .mrs auto-enable zstd binary decoding and display loaded entry counts, sync timestamps, and manual Refresh All.</p>
-            <pre class="code-block">rule-providers:
-  ads_mrs: { type: http, behavior: domain, format: mrs, url: https://example.com/ads.mrs }
-  lan_inline: { type: inline, behavior: ipcidr, payload: ["10.0.0.0/8"] }</pre>
+            <h3 data-i18n="docs.c4.t">4. Native .mrs, DoQ &amp; Per-Domain DNS Policy</h3>
+            <p data-i18n="docs.c4.p">Configure DoH, DoT, and RFC 9250 DoQ (quic://) upstreams, route *.domain queries to dedicated servers via [Host] server:... or nameserver-policy, use wildcard CNAME Hosts, flush DNS cache, and sync native zstd .mrs binary rule-sets.</p>
+            <pre class="code-block">[Host]
+*.cn = server:223.5.5.5
+*.dev.local = edge.internal
+edge.internal = 127.0.0.10</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c5.t">5. HTTPS MITM, URL Rewrite &amp; cURL Replay</h3>
-            <p data-i18n="docs.c5.p">Enable MITM in Capture &amp; MITM, generate and trust the local root CA certificate in your OS keychain, and configure target hostnames. Inspect decrypted headers/bodies, inject or rewrite headers/302/body regex, copy cURL commands, or replay through the active proxy.</p>
+            <h3 data-i18n="docs.c5.t">5. HTTPS MITM, JS Scripts, Map Local &amp; HAR</h3>
+            <p data-i18n="docs.c5.p">Trust the local CA certificate, run Shadowrocket [Script] (http-request/response/cron), [Map Local] mocks, and bidirectional [Header/Body Rewrite], or export packet captures as standard HAR 1.2 archives.</p>
             <pre class="code-block">^https?://.*/beacon\.js - reject-200
-^https?://api\.example\.com/.* "X-Env: staging" req-header</pre>
+^https?://api\.example\.com/v1 type=http-response, requires-body=1, script-path=rewrite.js</pre>
           </article>
 
           <article class="doc-card">
@@ -137,7 +138,7 @@ IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-5"></script>
-  <script src="/app.js?v=20261202-5"></script>
+  <script src="/i18n-data.js?v=20261202-6"></script>
+  <script src="/app.js?v=20261202-6"></script>
 </body>
 </html>

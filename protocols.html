@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · Core Engine, Protocols &amp; MRS Routing Matrix</title>
-  <meta name="description" content="Complete outbound protocol, transport layer (TCP, WebSocket, HTTPUpgrade, gRPC), multi-hop chain, and native Mihomo .mrs rule engine specification for Nexora." />
+  <meta name="description" content="Complete outbound protocol (TUIC v5, WireGuard, SS 2022, REALITY, Hysteria2, AnyTLS), transport layer, JS [Script] / [Map Local], DoQ DNS, and native Mihomo .mrs engine specification for Nexora." />
   <link rel="canonical" href="https://nexora.usereeve.si/protocols" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/protocols" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/protocols" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/protocols" />
   <meta property="og:title" content="Nexora · Core Engine, Protocols &amp; MRS Routing Matrix" />
-  <meta property="og:description" content="Complete outbound protocol, transport layer (TCP, WebSocket, HTTPUpgrade, gRPC), multi-hop chain, and native Mihomo .mrs rule engine specification for Nexora." />
+  <meta property="og:description" content="Complete outbound protocol (TUIC v5, WireGuard, SS 2022, REALITY, Hysteria2, AnyTLS), transport layer, JS [Script] / [Map Local], DoQ DNS, and native Mihomo .mrs engine specification for Nexora." />
   <meta property="og:locale" content="en_US" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
 </head>
 <body data-page="protocols">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -140,8 +140,20 @@
               <tr>
                 <td><strong>VMess</strong></td>
                 <td class="mono">TCP / TLS / WS / HTTPUpgrade / gRPC</td>
-                <td class="mono">Mux / UDP</td>
-                <td data-i18n="proto.vmess.feat">AEAD header encryption, TLS/WS/HTTPUpgrade/gRPC transports, JSON &amp; Shadowrocket URI parsing</td>
+                <td class="mono">AEAD / UDP Cmd 0x02</td>
+                <td data-i18n="proto.vmess.feat">AEAD header encryption, UDP CMD=0x02 datagrams, TLS/WS/HTTPUpgrade/gRPC transports, JSON &amp; Shadowrocket URI parsing</td>
+              </tr>
+              <tr>
+                <td><strong>TUIC v5</strong></td>
+                <td class="mono">QUIC / TLS (ALPN h3)</td>
+                <td class="mono">Native Datagram / QUIC Stream</td>
+                <td data-i18n="proto.tuic.feat">QUIC + TLS ALPN h3, ExportKeyingMaterial token auth, Native Datagram &amp; QUIC Stream UDP fragmentation/reassembly</td>
+              </tr>
+              <tr>
+                <td><strong>WireGuard (WARP)</strong></td>
+                <td class="mono">User-Space wireguard-go + gVisor</td>
+                <td class="mono">Netstack UDP</td>
+                <td data-i18n="proto.wg.feat">In-process wireguard-go + gVisor L3 netstack (no OS root needed), Cloudflare WARP 3-byte reserved header rewrite</td>
               </tr>
               <tr>
                 <td><strong>Trojan</strong></td>
@@ -172,7 +184,7 @@
             <tbody>
               <tr>
                 <td><strong data-i18n="proto.rs.name">Rule-Set &amp; Inline Engine</strong></td>
-                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs (domain/ipcidr) · Clash type: inline · List / YAML · no-resolve</td>
+                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs (domain/ipcidr) · Shadowrocket RULE-SET / DOMAIN-SET · Clash inline · no-resolve</td>
                 <td data-i18n="proto.rs.detail">Zstd + LOUDS Succinct Trie &amp; sorted netip closed-range binary search, 16MB safety cap, disk cache preload</td>
               </tr>
               <tr>
@@ -183,7 +195,17 @@
               <tr>
                 <td><strong data-i18n="proto.take.name">Traffic Takeover &amp; Attribution</strong></td>
                 <td class="mono" data-i18n="proto.take.fmt">PAC Smart Bypass · System Proxy · macOS utun · Windows WinTun · Mixed :2333</td>
-                <td data-i18n="proto.take.detail">Async PTR backfill, process attribution, local DNS DoH/Fake-IP &amp; optional MITM interception</td>
+                <td data-i18n="proto.take.detail">Async PTR backfill, process attribution, local DNS DoH/DoQ/Fake-IP &amp; optional MITM interception</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.plugin.name">Scripts, Map Local &amp; HAR</strong></td>
+                <td class="mono" data-i18n="proto.plugin.fmt">Shadowrocket [Script] (goja JS) · [Map Local] · [Header/Body Rewrite] · HAR 1.2</td>
+                <td data-i18n="proto.plugin.detail">http-request/response/cron with $persistentStore/$httpClient, gzip/br transparent body regex &amp; HAR 1.2 export</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.dns.name">Encrypted DNS &amp; Policy</strong></td>
+                <td class="mono" data-i18n="proto.dns.fmt">DoH · DoT · DoQ (quic://, RFC 9250) · Per-Domain Policy · Wildcard CNAME Hosts</td>
+                <td data-i18n="proto.dns.detail">Concurrent DoH/DoT/DoQ/UDP racing, *.cn = server:... / Clash nameserver-policy, CNAME recursion &amp; one-click cache flush</td>
               </tr>
             </tbody>
           </table>
@@ -206,7 +228,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-5"></script>
-  <script src="/app.js?v=20261202-5"></script>
+  <script src="/i18n-data.js?v=20261202-6"></script>
+  <script src="/app.js?v=20261202-6"></script>
 </body>
 </html>

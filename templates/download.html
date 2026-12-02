@@ -85,7 +85,8 @@
               <span class="feature-pill">Native MRS</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v{ver}/nexora-{ver}-macos-arm64.dmg" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.mac_dmg">Download .dmg (arm64)</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
               <a class="btn btn-secondary btn-sm" href="./docs.html" data-i18n="dl.btn.docs">Read Setup Guide</a>
             </div>
           </article>
@@ -104,7 +105,8 @@
               <span class="feature-pill">HTTPS MITM</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v{ver}/nexora-{ver}-macos-x64.dmg" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.mac_x64_dmg">Download .dmg (x64)</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
             </div>
           </article>
 
@@ -119,10 +121,11 @@
             <div class="pill-row">
               <span class="feature-pill">WinTun NIC</span>
               <span class="feature-pill">PAC Bypass</span>
-              <span class="feature-pill">SS 2022 / REALITY</span>
+              <span class="feature-pill">TUIC v5 / WARP</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v{ver}/nexora-{ver}-windows-x64-setup.exe" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.win_exe">Download Setup .exe</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
             </div>
           </article>
 
@@ -140,7 +143,8 @@
               <span class="feature-pill">Native MRS</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v{ver}/nexora-{ver}-windows-arm64-setup.exe" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.win_arm_exe">Download Setup .exe (ARM64)</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
             </div>
           </article>
         </div>
@@ -150,7 +154,7 @@
             <span data-i18n="dl.verify.title">Verify Release Package Integrity (SHA-256)</span>
             <button type="button" class="mini-action-btn" id="dlCopyVerifyBtn" data-i18n="dl.verify.copy">Copy Verify Command</button>
           </div>
-          <pre class="code-block" id="dlVerifyCmd">shasum -a 256 Nexora-v{ver}-*.dmg &amp;&amp; diff -u Nexora-v{ver}-checksums.txt -</pre>
+          <pre class="code-block" id="dlVerifyCmd">curl -fsSLO https://github.com/MokitaStark/nexora-releases/releases/download/v{ver}/SHA256SUMS &amp;&amp; shasum -a 256 -c --ignore-missing SHA256SUMS</pre>
         </div>
       </div>
     </section>

@@ -130,8 +130,20 @@
               <tr>
                 <td><strong>VMess</strong></td>
                 <td class="mono">TCP / TLS / WS / HTTPUpgrade / gRPC</td>
-                <td class="mono">Mux / UDP</td>
+                <td class="mono">AEAD / UDP Cmd 0x02</td>
                 <td data-i18n="proto.vmess.feat">AEAD header</td>
+              </tr>
+              <tr>
+                <td><strong>TUIC v5</strong></td>
+                <td class="mono">QUIC / TLS (ALPN h3)</td>
+                <td class="mono">Native Datagram / QUIC Stream</td>
+                <td data-i18n="proto.tuic.feat">ExportKeyingMaterial auth &amp; UDP fragment reassembly</td>
+              </tr>
+              <tr>
+                <td><strong>WireGuard (WARP)</strong></td>
+                <td class="mono">User-Space wireguard-go + gVisor</td>
+                <td class="mono">Netstack UDP</td>
+                <td data-i18n="proto.wg.feat">Privilegeless L3 tunnel &amp; 3-byte WARP reserved</td>
               </tr>
               <tr>
                 <td><strong>Trojan</strong></td>
@@ -174,6 +186,16 @@
                 <td><strong data-i18n="proto.take.name">Traffic Takeover</strong></td>
                 <td class="mono" data-i18n="proto.take.fmt">PAC / System Proxy / utun / WinTun</td>
                 <td data-i18n="proto.take.detail">Async PTR &amp; MITM</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.plugin.name">Scripts, Map Local &amp; HAR</strong></td>
+                <td class="mono" data-i18n="proto.plugin.fmt">[Script] goja JS / [Map Local] / Bidirectional Rewrite / HAR 1.2</td>
+                <td data-i18n="proto.plugin.detail">http-request/response/cron, header/body regex &amp; HAR export</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.dns.name">Encrypted DNS &amp; Policy</strong></td>
+                <td class="mono" data-i18n="proto.dns.fmt">DoH / DoT / DoQ (quic://) / Fake-IP / CNAME Hosts</td>
+                <td data-i18n="proto.dns.detail">RFC 9250 DoQ, *.cn = server:..., wildcard hosts &amp; cache flush</td>
               </tr>
             </tbody>
           </table>

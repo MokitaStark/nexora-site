@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, "..");
 const TEMPLATES_DIR = path.join(ROOT, "templates");
 
 const SITE_ORIGIN = "https://nexora.usereeve.si";
-const ASSET_VER = "20261202-5";
+const ASSET_VER = "20261202-6";
 const DEFAULT_VER = "0.1.0";
 
 const LOCALES = [

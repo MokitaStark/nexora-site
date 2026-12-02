@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · 跨平台原生网络代理、智能分流与抓包调试客户端</title>
-  <meta name="description" content="Nexora 是基于 Go 与原生组件打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS 与原生 .mrs 二进制规则集。" />
+  <meta name="description" content="Nexora 是基于 Go 与 nsgo 原生打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 TUIC v5、WireGuard (WARP)、Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS、JS 脚本与原生 .mrs 二进制规则集。" />
   <link rel="canonical" href="https://nexora.usereeve.si/zh/" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/zh/" />
   <meta property="og:title" content="Nexora · 跨平台原生网络代理、智能分流与抓包调试客户端" />
-  <meta property="og:description" content="Nexora 是基于 Go 与原生组件打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS 与原生 .mrs 二进制规则集。" />
+  <meta property="og:description" content="Nexora 是基于 Go 与 nsgo 原生打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 TUIC v5、WireGuard (WARP)、Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS、JS 脚本与原生 .mrs 二进制规则集。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -69,8 +69,8 @@
             <span>SYS.CORE // GO 1.27 + <a class="nsgo-inline-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo</a> NATIVE UI · IN-PROCESS · MIXED :2333</span>
           </div>
           <a class="release-pill" href="/zh/download">
-            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 预览版</span>
-            <span data-i18n="hero.pill.text">自研 Go 原生内核 · SS 2022 + VLESS REALITY + AnyTLS + 原生 MRS</span>
+            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 正式发布</span>
+            <span data-i18n="hero.pill.text">自研 Go 原生内核 · 11 大协议 + JS 脚本 + DoQ + 原生 MRS</span>
           </a>
 
           <h1 class="hero-title">
@@ -78,7 +78,7 @@
             <span class="hero-title-muted" data-i18n="hero.title.2">精密分流与抓包控制台。</span>
           </h1>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">面向 macOS 与 Windows 的跨平台自研代理、智能分流与 HTTPS MITM 调试桌面端。内置现代代理协议、微秒级 .mrs 二进制规则引擎、日志一键加规则与原生多跳代理链。</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">面向 macOS 与 Windows 的跨平台自研代理、智能分流与 HTTPS MITM 调试桌面端。内置 TUIC v5 / WireGuard / SS 2022 / VLESS REALITY 等 11 大协议、goja JS 脚本引擎、DoQ 加密 DNS、HAR 1.2 抓包导出与微秒级 .mrs 二进制规则引擎。</p>
 
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="/zh/download" data-i18n="hero.cta.primary">下载桌面端 v0.1.0</a>
@@ -87,9 +87,9 @@
 
           <div class="hero-metrics">
             <span><span class="dot"></span><span data-i18n="hero.m.1">零外挂内核</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.2">9 大自研出站协议</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.2">11 大自研出站协议</span></span>
             <span><span class="dot"></span><span data-i18n="hero.m.3">TCP/UDP + utun / WinTun</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.4">兼容 Clash / .mrs / Shadowrocket</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.4">Shadowrocket 脚本 / DoQ / .mrs</span></span>
           </div>
         </div>
 
@@ -409,9 +409,9 @@
               <div class="spec-stat-sub" data-i18n="specs.1.sub">代理协议、DoH/Fake-IP、TUN 与 MITM 同进程直连</div>
             </div>
             <div class="spec-stat">
-              <div class="spec-stat-val tabular" data-i18n="specs.2.val">9 类</div>
+              <div class="spec-stat-val tabular" data-i18n="specs.2.val">11 类</div>
               <div class="spec-stat-label" data-i18n="specs.2.label">现代出站协议支持</div>
-              <div class="spec-stat-sub" data-i18n="specs.2.sub">SS 2022、VLESS REALITY、Hy2、AnyTLS、Trojan、VMess</div>
+              <div class="spec-stat-sub" data-i18n="specs.2.sub">TUIC v5、WireGuard WARP、SS 2022、REALITY、Hy2、AnyTLS</div>
             </div>
             <div class="spec-stat">
               <div class="spec-stat-val tabular" data-i18n="specs.3.val">O(log N)</div>
@@ -429,14 +429,14 @@
 
       <div class="compat-strip">
         <div class="container">
-          <p class="compat-heading" data-i18n="compat.heading">原生兼容主流订阅格式、二进制规则生态与系统接管机制</p>
+          <p class="compat-heading" data-i18n="compat.heading">原生兼容主流订阅格式、脚本插件、二进制规则与系统接管机制</p>
           <div class="compat-groups">
             <a class="compat-item compat-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer" data-i18n-html="compat.nsgo"><strong>nsgo</strong> 原生 UI + Go 驱动 ↗</a>
             <span class="compat-item" data-i18n-html="compat.1"><strong>Clash / Mihomo</strong> YAML 与 <code>.mrs</code></span>
-            <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code> 与 <code>.sgmodule</code></span>
-            <span class="compat-item" data-i18n-html="compat.3"><strong>SIP022 / SIP023</strong> SS 2022 含 EIH</span>
-            <span class="compat-item" data-i18n-html="compat.4"><strong>VLESS</strong> REALITY 与 Vision</span>
-            <span class="compat-item" data-i18n-html="compat.5"><strong>gRPC</strong> 与 HTTPUpgrade</span>
+            <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code>、<code>[Script]</code> 与 <code>[Map Local]</code></span>
+            <span class="compat-item" data-i18n-html="compat.3"><strong>TUIC v5</strong> 与 WireGuard WARP</span>
+            <span class="compat-item" data-i18n-html="compat.4"><strong>SS 2022</strong> 与 VLESS REALITY</span>
+            <span class="compat-item" data-i18n-html="compat.5"><strong>DoH / DoT / DoQ</strong> 分流与 CNAME Hosts</span>
             <span class="compat-item" data-i18n-html="compat.6"><strong>macOS</strong> utun 与 <strong>Windows</strong> WinTun</span>
           </div>
         </div>
@@ -454,21 +454,22 @@
         <div class="arch-bento">
           <article class="bento-cell bento-span-6">
             <span class="cell-kicker" data-i18n="bento.1.k">01 · 全协议自研内核</span>
-            <h3 class="cell-title" data-i18n="bento.1.t">Shadowsocks 2022、REALITY、Hysteria2 与 AnyTLS</h3>
-            <p class="cell-desc" data-i18n="bento.1.d">完整实现 SIP022/SIP023 BLAKE3 子密钥派生与多用户 EIH、VLESS uTLS/Vision、QUIC 端口跳跃、AnyTLS 多路复用，并支持 gRPC 与 HTTPUpgrade 传输层。</p>
+            <h3 class="cell-title" data-i18n="bento.1.t">TUIC v5、WireGuard WARP、SS 2022 与 REALITY</h3>
+            <p class="cell-desc" data-i18n="bento.1.d">完整内置 QUIC TUIC v5、wireguard-go + gVisor 用户态隧道（支持 WARP 3 字节 reserved）、SIP022/SIP023 EIH、VLESS uTLS/Vision、Hysteria2 mport、AnyTLS 连接池及 VMess UDP CMD=0x02。</p>
             <div class="pill-row">
               <span class="feature-pill">SS 2022</span>
               <span class="feature-pill">VLESS REALITY</span>
-              <span class="feature-pill">gRPC · HTTPUpgrade</span>
+              <span class="feature-pill">TUIC v5</span>
+              <span class="feature-pill">WireGuard WARP</span>
               <span class="feature-pill">Hysteria2</span>
               <span class="feature-pill">AnyTLS UoT v2</span>
             </div>
           </article>
 
           <article class="bento-cell bento-span-6">
-            <span class="cell-kicker" data-i18n="bento.2.k">02 · 二进制规则集引擎</span>
-            <h3 class="cell-title" data-i18n="bento.2.t">Mihomo 原生 .mrs 与 Clash inline 原位展开</h3>
-            <p class="cell-desc" data-i18n="bento.2.d">零外部二进制依赖直接解压解码 zstd .mrs 域名前缀树与 IP CIDR 区间表，严格落实 no-resolve 免解析语义，设置页支持即时刷新与条目数监测。</p>
+            <span class="cell-kicker" data-i18n="bento.2.k">02 · 二进制规则与加密 DNS 引擎</span>
+            <h3 class="cell-title" data-i18n="bento.2.t">Mihomo .mrs、DoQ (quic://) 与逐域名 DNS 分流</h3>
+            <p class="cell-desc" data-i18n="bento.2.d">直接解码 zstd .mrs 前缀树与 IP 区间表；支持 DoH/DoT/DoQ 四协议竞速、Shadowrocket [Host] server:... 与 Clash nameserver-policy 分流、通配符 CNAME Hosts 与一键清缓存。</p>
             <div class="pill-row">
               <span class="feature-pill">MRSv1 Zstd</span>
               <span class="feature-pill">LOUDS Trie</span>
@@ -478,9 +479,9 @@
           </article>
 
           <article class="bento-cell bento-span-4">
-            <span class="cell-kicker" data-i18n="bento.3.k">03 · 所见即所得分流</span>
-            <h3 class="cell-title" data-i18n="bento.3.t">分流日志一键置顶加规则与自动去重</h3>
-            <p class="cell-desc" data-i18n="bento.3.d">连接日志完整展示请求 URL 与异步反解域名，点击展开即可将精确域名、*.根域名或应用进程规则置顶加入分流列表并自动去重。</p>
+            <span class="cell-kicker" data-i18n="bento.3.k">03 · 分流日志、扫码与参数编辑</span>
+            <h3 class="cell-title" data-i18n="bento.3.t">日志一键加规则、二维码导入与节点内联编辑</h3>
+            <p class="cell-desc" data-i18n="bento.3.d">连接日志完整展示 URL 与异步 PTR 反解，支持一键置顶加规则去重，节点页支持本地二维码图片扫码导入与内联参数微调。</p>
           </article>
 
           <article class="bento-cell bento-span-4">
@@ -490,9 +491,9 @@
           </article>
 
           <article class="bento-cell bento-span-4">
-            <span class="cell-kicker" data-i18n="bento.5.k">05 · HTTPS MITM 与重写</span>
-            <h3 class="cell-title" data-i18n="bento.5.t">本地根证书、响应体正则与 cURL 重放</h3>
-            <p class="cell-desc" data-i18n="bento.5.d">内置 CA 生成与信任引导，抓包条目可展开请求/响应头与正文，支持 Header/302/Body Rewrite 与一键导出 cURL / 本地代理重放。</p>
+            <span class="cell-kicker" data-i18n="bento.5.k">05 · 脚本、Map Local 与 HAR 1.2</span>
+            <h3 class="cell-title" data-i18n="bento.5.t">goja JS 运行时、双向重写与 HAR 归档导出</h3>
+            <p class="cell-desc" data-i18n="bento.5.d">原生运行 Shadowrocket [Script]（http-request/response/cron）、[Map Local] 与双向 [Header/Body Rewrite]，抓包支持 cURL 复制、代理重放与导出标准 HAR 1.2 文件。</p>
           </article>
 
           <article class="bento-cell bento-span-12">
@@ -542,7 +543,7 @@
               </div>
               <div class="nsgo-layer">
                 <span class="nsgo-layer-k" data-i18n="nsgo.l3.k">03 · 全自研 Go 网络内核</span>
-                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">9 大协议 · 原生 .mrs · TUN 虚拟网卡</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">11 大协议 · JS 脚本 · DoQ · TUN</span>
                 <span class="nsgo-layer-d" data-i18n="nsgo.l3.d">单一可执行文件，冷启动极速响应、极低内存占用</span>
               </div>
             </div>
@@ -639,7 +640,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-5"></script>
-  <script src="/app.js?v=20261202-5"></script>
+  <script src="/i18n-data.js?v=20261202-6"></script>
+  <script src="/app.js?v=20261202-6"></script>
 </body>
 </html>

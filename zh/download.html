@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · 下载 macOS 与 Windows 官方桌面端</title>
-  <meta name="description" content="获取 Nexora 官方跨平台桌面端安装包，覆盖 macOS（Apple Silicon / Intel）与 Windows（x64 / ARM64 含 WinTun 驱动支持）。" />
+  <meta name="description" content="获取 Nexora v0.1.0 官方跨平台桌面端安装包，提供 macOS（Apple Silicon / Intel .dmg）与 Windows（x64 / ARM64 .exe 含 WinTun 驱动支持）直链下载。" />
   <link rel="canonical" href="https://nexora.usereeve.si/zh/download" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/download" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/download" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/zh/download" />
   <meta property="og:title" content="Nexora · 下载 macOS 与 Windows 官方桌面端" />
-  <meta property="og:description" content="获取 Nexora 官方跨平台桌面端安装包，覆盖 macOS（Apple Silicon / Intel）与 Windows（x64 / ARM64 含 WinTun 驱动支持）。" />
+  <meta property="og:description" content="获取 Nexora v0.1.0 官方跨平台桌面端安装包，提供 macOS（Apple Silicon / Intel .dmg）与 Windows（x64 / ARM64 .exe 含 WinTun 驱动支持）直链下载。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
 </head>
 <body data-page="download">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -46,7 +46,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+          <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">全部 Releases</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -60,7 +60,7 @@
       <div class="container">
         <span class="eyebrow" data-i18n="dl.eyebrow">官方发布</span>
         <h1 class="page-hero-title" data-i18n="dl.title">下载 Nexora 桌面端 v0.1.0</h1>
-        <p class="page-hero-desc" data-i18n="dl.desc">从 MokitaStark/nexora-releases 获取跨平台构建。单应用开箱即用，零外部运行时依赖。</p>
+        <p class="page-hero-desc" data-i18n="dl.desc">从 MokitaStark/nexora-releases 获取已打包跨平台安装器。单应用开箱即用，零外部运行时依赖。</p>
       </div>
     </section>
 
@@ -76,7 +76,7 @@
 
         <div class="bezel-shell" style="margin-bottom:24px">
           <div class="sim-box" style="padding:16px 20px">
-            <span style="font-size:13.5px;color:var(--text-secondary)" data-i18n="dl.note">说明：当前处于 v0.1.0 公开预览准备期，签名的 .dmg / .exe 安装包构建上传后将直接显示于 GitHub Releases 下载页。</span>
+            <span style="font-size:13.5px;color:var(--text-secondary)" data-i18n="dl.note">v0.1.0 正式预览版已在 MokitaStark/nexora-releases 发布！终端一键安装：macOS 执行 curl -fsSL https://github.com/MokitaStark/nexora-releases/releases/latest/download/install.sh | sh；Windows PowerShell 执行 irm https://github.com/MokitaStark/nexora-releases/releases/latest/download/install.ps1 | iex。</span>
           </div>
         </div>
 
@@ -95,7 +95,8 @@
               <span class="feature-pill">Native MRS</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v0.1.0/nexora-0.1.0-macos-arm64.dmg" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.mac_dmg">下载 .dmg (arm64)</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">全部 Releases</a>
               <a class="btn btn-secondary btn-sm" href="/zh/docs" data-i18n="dl.btn.docs">查看安装与上手文档</a>
             </div>
           </article>
@@ -114,7 +115,8 @@
               <span class="feature-pill">HTTPS MITM</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v0.1.0/nexora-0.1.0-macos-x64.dmg" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.mac_x64_dmg">下载 .dmg (x64)</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">全部 Releases</a>
             </div>
           </article>
 
@@ -129,10 +131,11 @@
             <div class="pill-row">
               <span class="feature-pill">WinTun NIC</span>
               <span class="feature-pill">PAC Bypass</span>
-              <span class="feature-pill">SS 2022 / REALITY</span>
+              <span class="feature-pill">TUIC v5 / WARP</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v0.1.0/nexora-0.1.0-windows-x64-setup.exe" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.win_exe">下载安装程序 .exe</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">全部 Releases</a>
             </div>
           </article>
 
@@ -150,7 +153,8 @@
               <span class="feature-pill">Native MRS</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px">
-              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases/download/v0.1.0/nexora-0.1.0-windows-arm64-setup.exe" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.win_arm_exe">下载 .exe (ARM64)</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">全部 Releases</a>
             </div>
           </article>
         </div>
@@ -160,7 +164,7 @@
             <span data-i18n="dl.verify.title">校验安装包完整性（SHA-256）</span>
             <button type="button" class="mini-action-btn" id="dlCopyVerifyBtn" data-i18n="dl.verify.copy">复制校验命令</button>
           </div>
-          <pre class="code-block" id="dlVerifyCmd">shasum -a 256 Nexora-v0.1.0-*.dmg &amp;&amp; diff -u Nexora-v0.1.0-checksums.txt -</pre>
+          <pre class="code-block" id="dlVerifyCmd">curl -fsSLO https://github.com/MokitaStark/nexora-releases/releases/download/v0.1.0/SHA256SUMS &amp;&amp; shasum -a 256 -c --ignore-missing SHA256SUMS</pre>
         </div>
       </div>
     </section>
@@ -180,7 +184,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-5"></script>
-  <script src="/app.js?v=20261202-5"></script>
+  <script src="/i18n-data.js?v=20261202-6"></script>
+  <script src="/app.js?v=20261202-6"></script>
 </body>
 </html>

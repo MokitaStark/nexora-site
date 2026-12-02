@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · 自研代理内核、传输层协议与原生 MRS 引擎矩阵</title>
-  <meta name="description" content="查看 Nexora 自研代理内核的完整出站协议、传输层（TCP / WS / HTTPUpgrade / gRPC）、多跳代理链编排与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
+  <meta name="description" content="查看 Nexora 自研代理内核的 11 大出站协议、传输层、JS [Script] / [Map Local]、DoQ DNS 与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
   <link rel="canonical" href="https://nexora.usereeve.si/zh/protocols" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/protocols" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/protocols" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/zh/protocols" />
   <meta property="og:title" content="Nexora · 自研代理内核、传输层协议与原生 MRS 引擎矩阵" />
-  <meta property="og:description" content="查看 Nexora 自研代理内核的完整出站协议、传输层（TCP / WS / HTTPUpgrade / gRPC）、多跳代理链编排与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
+  <meta property="og:description" content="查看 Nexora 自研代理内核的 11 大出站协议、传输层、JS [Script] / [Map Local]、DoQ DNS 与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
 </head>
 <body data-page="protocols">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -140,8 +140,20 @@
               <tr>
                 <td><strong>VMess</strong></td>
                 <td class="mono">TCP / TLS / WS / HTTPUpgrade / gRPC</td>
-                <td class="mono">Mux / UDP</td>
-                <td data-i18n="proto.vmess.feat">AEAD 头部加密、TLS/WS/HTTPUpgrade/gRPC 传输层、JSON 与 Shadowrocket 格式 URI 双向解析</td>
+                <td class="mono">AEAD / UDP Cmd 0x02</td>
+                <td data-i18n="proto.vmess.feat">AEAD 头部加密、UDP CMD=0x02 数据报中继、TLS/WS/HTTPUpgrade/gRPC 传输层及双向 URI 解析</td>
+              </tr>
+              <tr>
+                <td><strong>TUIC v5</strong></td>
+                <td class="mono">QUIC / TLS (ALPN h3)</td>
+                <td class="mono">Native Datagram / QUIC Stream</td>
+                <td data-i18n="proto.tuic.feat">QUIC + TLS ALPN h3、ExportKeyingMaterial 认证及 Native Datagram / QUIC Stream 分片重组 UDP 中继</td>
+              </tr>
+              <tr>
+                <td><strong>WireGuard (WARP)</strong></td>
+                <td class="mono">User-Space wireguard-go + gVisor</td>
+                <td class="mono">Netstack UDP</td>
+                <td data-i18n="proto.wg.feat">进程内 wireguard-go + gVisor 用户态三层隧道（免特权运行），原生兼容 Cloudflare WARP 3 字节 reserved</td>
               </tr>
               <tr>
                 <td><strong>Trojan</strong></td>
@@ -172,7 +184,7 @@
             <tbody>
               <tr>
                 <td><strong data-i18n="proto.rs.name">规则集与内联展开引擎</strong></td>
-                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs（domain / ipcidr） · Clash type: inline · 列表 / YAML · no-resolve</td>
+                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs（domain / ipcidr） · Shadowrocket RULE-SET / DOMAIN-SET · Clash inline · no-resolve</td>
                 <td data-i18n="proto.rs.detail">直接 zstd 解压解码 LOUDS Succinct Trie 与有序 IP 闭区间二分检索，16MB 安全限制与磁盘缓存预加载</td>
               </tr>
               <tr>
@@ -183,7 +195,17 @@
               <tr>
                 <td><strong data-i18n="proto.take.name">系统接管与进程归因</strong></td>
                 <td class="mono" data-i18n="proto.take.fmt">PAC 智能旁路 · 系统代理 · macOS utun · Windows WinTun · Mixed :2333</td>
-                <td data-i18n="proto.take.detail">异步 PTR 域名反解、macOS 进程路径归因、内置 DoH/Fake-IP 解析与可选 MITM 解密</td>
+                <td data-i18n="proto.take.detail">异步 PTR 域名反解、macOS 进程路径归因、内置 DoH/DoQ/Fake-IP 解析与可选 MITM 解密</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.plugin.name">脚本、Map Local 与 HAR</strong></td>
+                <td class="mono" data-i18n="proto.plugin.fmt">Shadowrocket [Script] (goja JS) · [Map Local] · 双向 [Header/Body Rewrite] · HAR 1.2</td>
+                <td data-i18n="proto.plugin.detail">支持 http-request/response/cron 与 $persistentStore/$httpClient、gzip/br 透明正则改写及 HAR 1.2 抓包导出</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.dns.name">加密 DNS 与策略分流</strong></td>
+                <td class="mono" data-i18n="proto.dns.fmt">DoH · DoT · DoQ (quic://, RFC 9250) · 按域名分流 · 通配符 CNAME Hosts</td>
+                <td data-i18n="proto.dns.detail">DoH/DoT/DoQ/UDP 四协议并发竞速、*.cn = server:... 与 Clash nameserver-policy 分流、CNAME 递归及一键清缓存</td>
               </tr>
             </tbody>
           </table>
@@ -206,7 +228,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-5"></script>
-  <script src="/app.js?v=20261202-5"></script>
+  <script src="/i18n-data.js?v=20261202-6"></script>
+  <script src="/app.js?v=20261202-6"></script>
 </body>
 </html>

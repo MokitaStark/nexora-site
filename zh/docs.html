@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · 快速上手、分流规则、MITM 解密与代理链文档</title>
-  <meta name="description" content="快速掌握 Nexora 五模式切换、订阅与自定义分组、分流日志一键加规则、原生 .mrs 规则集管理、HTTPS MITM 根证书与 URL Rewrite 使用指南。" />
+  <meta name="description" content="快速掌握 Nexora 五模式切换、二维码扫码导入与节点编辑、DoQ 与按域名 DNS 分流、[Script] / [Map Local] / HAR 1.2 导出及 HTTPS MITM 使用指南。" />
   <link rel="canonical" href="https://nexora.usereeve.si/zh/docs" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/docs" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/docs" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/zh/docs" />
   <meta property="og:title" content="Nexora · 快速上手、分流规则、MITM 解密与代理链文档" />
-  <meta property="og:description" content="快速掌握 Nexora 五模式切换、订阅与自定义分组、分流日志一键加规则、原生 .mrs 规则集管理、HTTPS MITM 根证书与 URL Rewrite 使用指南。" />
+  <meta property="og:description" content="快速掌握 Nexora 五模式切换、二维码扫码导入与节点编辑、DoQ 与按域名 DNS 分流、[Script] / [Map Local] / HAR 1.2 导出及 HTTPS MITM 使用指南。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
 </head>
 <body data-page="docs">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -81,11 +81,11 @@ export ALL_PROXY=socks5://127.0.0.1:2333</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c2.t">2. 订阅导入、折叠分组与自建节点</h3>
-            <p data-i18n="docs.c2.p">支持粘贴 Clash / Mihomo YAML、Shadowrocket .conf、Base64 订阅或单行节点链接。左侧订阅列表可点击折叠展开包含分组，并自动提示过滤原因或展示实时流量配额与到期时间。</p>
+            <h3 data-i18n="docs.c2.t">2. 订阅导入、扫码识别与节点参数编辑</h3>
+            <p data-i18n="docs.c2.p">支持粘贴 Clash YAML、Shadowrocket .conf/.sgmodule、Base64 订阅、本地节点二维码图片或原始分享链接（tuic://、wg://、ss://、vless://、hy2:// 等），支持内联编辑节点参数与一键生成分享二维码。</p>
             <ul>
-              <li data-i18n-html="docs.c2.l1"><strong>自定义策略组</strong>：支持按正则过滤节点或显式挑选节点组建 select / url-test / fallback 分组。</li>
-              <li data-i18n-html="docs.c2.l2"><strong>协议徽章识别</strong>：卡片实时区分标注 REALITY、Hysteria2、AnyTLS、SS 2022、gRPC 与 HTTPUpgrade。</li>
+              <li data-i18n-html="docs.c2.l1"><strong>扫码导入与自定义组</strong>：直接识别本地 PNG/JPG/GIF 二维码图片导入节点，按正则或手工挑节点建组。</li>
+              <li data-i18n-html="docs.c2.l2"><strong>协议徽章与内联编辑</strong>：实时区分标注 TUIC v5、WireGuard、REALITY、Hy2、AnyTLS、SS 2022 并支持参数微调。</li>
             </ul>
             <pre class="code-block">vless://uuid@edge.example.com:443?security=reality&amp;type=grpc&amp;serviceName=Gun#JP-gRPC</pre>
           </article>
@@ -99,18 +99,19 @@ IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c4.t">4. 原生 .mrs 二进制规则集与实时状态监控</h3>
-            <p data-i18n="docs.c4.p">在「设置 -&gt; 规则集与配置」中可直接添加 .mrs 或列表规则 URL，系统自动识别 zstd 二进制格式、展示条目数、同步时间与异常信息，并支持点击「立即更新全部」强制刷新。</p>
-            <pre class="code-block">rule-providers:
-  ads_mrs: { type: http, behavior: domain, format: mrs, url: https://example.com/ads.mrs }
-  lan_inline: { type: inline, behavior: ipcidr, payload: ["10.0.0.0/8"] }</pre>
+            <h3 data-i18n="docs.c4.t">4. 原生 .mrs、DoQ 与按域名 DNS 分流</h3>
+            <p data-i18n="docs.c4.p">支持配置 DoH、DoT 与 RFC 9250 DoQ（quic://）上游，通过 [Host] server:... 或 nameserver-policy 按域名指定上游 DNS，支持通配符 CNAME Hosts、一键清空缓存及原生 .mrs 规则集刷新。</p>
+            <pre class="code-block">[Host]
+*.cn = server:223.5.5.5
+*.dev.local = edge.internal
+edge.internal = 127.0.0.10</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c5.t">5. HTTPS MITM 抓包、URL Rewrite 与 cURL 重放</h3>
-            <p data-i18n="docs.c5.p">在「抓包与 MITM」页面生成并引导系统信任本地 CA 证书后，即可在开启的域名上解密查看完整 Header 与正文，支持 rewrite 重写动作与一键复制 cURL 或本地重放请求。</p>
+            <h3 data-i18n="docs.c5.t">5. HTTPS MITM、JS 脚本、Map Local 与 HAR</h3>
+            <p data-i18n="docs.c5.p">引导信任本地 CA 证书后，可运行 Shadowrocket [Script]（http-request/response/cron）、[Map Local] 本地响应与双向 [Header/Body Rewrite]，并将抓包一键导出为标准 HAR 1.2 归档。</p>
             <pre class="code-block">^https?://.*/beacon\.js - reject-200
-^https?://api\.example\.com/.* "X-Env: staging" req-header</pre>
+^https?://api\.example\.com/v1 type=http-response, requires-body=1, script-path=rewrite.js</pre>
           </article>
 
           <article class="doc-card">
@@ -137,7 +138,7 @@ IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-5"></script>
-  <script src="/app.js?v=20261202-5"></script>
+  <script src="/i18n-data.js?v=20261202-6"></script>
+  <script src="/app.js?v=20261202-6"></script>
 </body>
 </html>

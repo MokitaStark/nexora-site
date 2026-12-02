@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · Cross-Platform Native Proxy, Smart Routing &amp; MITM Workbench</title>
-  <meta name="description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, native .mrs rule-sets, and zero-external-core execution." />
+  <meta name="description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports TUIC v5, WireGuard (WARP), Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, JS scripting, DoQ DNS, and native .mrs rule-sets." />
   <link rel="canonical" href="https://nexora.usereeve.si/" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/" />
   <meta property="og:title" content="Nexora · Cross-Platform Native Proxy, Smart Routing &amp; MITM Workbench" />
-  <meta property="og:description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, native .mrs rule-sets, and zero-external-core execution." />
+  <meta property="og:description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports TUIC v5, WireGuard (WARP), Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, JS scripting, DoQ DNS, and native .mrs rule-sets." />
   <meta property="og:locale" content="en_US" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-5" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -69,8 +69,8 @@
             <span>SYS.CORE // GO 1.27 + <a class="nsgo-inline-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo</a> NATIVE UI · IN-PROCESS · MIXED :2333</span>
           </div>
           <a class="release-pill" href="/download">
-            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 Preview</span>
-            <span data-i18n="hero.pill.text">Self-Built Go Core · SS 2022 + VLESS REALITY + AnyTLS + Native MRS</span>
+            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 Release</span>
+            <span data-i18n="hero.pill.text">Self-Built Go Core · 11 Protocols + JS Script + DoQ + Native MRS</span>
           </a>
 
           <h1 class="hero-title">
@@ -78,7 +78,7 @@
             <span class="hero-title-muted" data-i18n="hero.title.2">Precision Routing &amp; MITM.</span>
           </h1>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">A zero-external-dependency desktop network workbench for macOS and Windows. Built-in modern proxy protocols, microsecond .mrs rule evaluation, one-click log rules, multi-hop chains, and local HTTPS debugging.</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">A zero-external-dependency desktop network workbench for macOS and Windows. Built-in 11 modern proxy protocols (TUIC v5, WireGuard WARP, SS 2022, REALITY), goja JS scripts, DoQ DNS, HAR 1.2 capture export, and microsecond .mrs evaluation.</p>
 
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="/download" data-i18n="hero.cta.primary">Download Desktop v0.1.0</a>
@@ -87,9 +87,9 @@
 
           <div class="hero-metrics">
             <span><span class="dot"></span><span data-i18n="hero.m.1">Zero external core binaries</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.2">9 modern outbound protocols</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.2">11 modern outbound protocols</span></span>
             <span><span class="dot"></span><span data-i18n="hero.m.3">TCP + UDP + WinTun &amp; macOS utun</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.4">Native .mrs &amp; Shadowrocket compatible</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.4">Shadowrocket [Script] / DoQ / .mrs</span></span>
           </div>
         </div>
 
@@ -409,9 +409,9 @@
               <div class="spec-stat-sub" data-i18n="specs.1.sub">In-process Go proxy, DNS, TUN &amp; MITM engine</div>
             </div>
             <div class="spec-stat">
-              <div class="spec-stat-val tabular" data-i18n="specs.2.val">9</div>
+              <div class="spec-stat-val tabular" data-i18n="specs.2.val">11</div>
               <div class="spec-stat-label" data-i18n="specs.2.label">Modern Outbound Protocols</div>
-              <div class="spec-stat-sub" data-i18n="specs.2.sub">SS 2022, VLESS REALITY, Hy2, AnyTLS, Trojan, VMess</div>
+              <div class="spec-stat-sub" data-i18n="specs.2.sub">TUIC v5, WireGuard WARP, SS 2022, REALITY, Hy2, AnyTLS</div>
             </div>
             <div class="spec-stat">
               <div class="spec-stat-val tabular" data-i18n="specs.3.val">O(log N)</div>
@@ -433,10 +433,10 @@
           <div class="compat-groups">
             <a class="compat-item compat-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer" data-i18n-html="compat.nsgo"><strong>nsgo</strong> Native UI + Go ↗</a>
             <span class="compat-item" data-i18n-html="compat.1"><strong>Clash / Mihomo</strong> YAML & <code>.mrs</code></span>
-            <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code> & <code>.sgmodule</code></span>
-            <span class="compat-item" data-i18n-html="compat.3"><strong>SIP022 / SIP023</strong> SS 2022 + EIH</span>
-            <span class="compat-item" data-i18n-html="compat.4"><strong>VLESS</strong> REALITY & Vision</span>
-            <span class="compat-item" data-i18n-html="compat.5"><strong>gRPC</strong> & HTTPUpgrade</span>
+            <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code>, <code>[Script]</code> & <code>[Map Local]</code></span>
+            <span class="compat-item" data-i18n-html="compat.3"><strong>TUIC v5</strong> &amp; WireGuard WARP</span>
+            <span class="compat-item" data-i18n-html="compat.4"><strong>SS 2022</strong> &amp; VLESS REALITY</span>
+            <span class="compat-item" data-i18n-html="compat.5"><strong>DoH / DoT / DoQ</strong> + DNS Policy</span>
             <span class="compat-item" data-i18n-html="compat.6"><strong>macOS</strong> utun & <strong>Windows</strong> WinTun</span>
           </div>
         </div>
@@ -454,21 +454,22 @@
         <div class="arch-bento">
           <article class="bento-cell bento-span-6">
             <span class="cell-kicker" data-i18n="bento.1.k">01 · SELF-BUILT PROTOCOLS</span>
-            <h3 class="cell-title" data-i18n="bento.1.t">Shadowsocks 2022, REALITY, Hysteria2 &amp; AnyTLS</h3>
-            <p class="cell-desc" data-i18n="bento.1.d">Full SIP022/SIP023 with BLAKE3 session subkeys and multi-user EIH, VLESS with uTLS/Vision, QUIC port-hopping Hysteria2, AnyTLS multiplexing, plus gRPC and HTTPUpgrade transports.</p>
+            <h3 class="cell-title" data-i18n="bento.1.t">TUIC v5, WireGuard WARP, SS 2022 &amp; REALITY</h3>
+            <p class="cell-desc" data-i18n="bento.1.d">Native QUIC TUIC v5, user-space wireguard-go + gVisor tunnel with WARP 3-byte reserved, SIP022/SIP023 EIH, VLESS uTLS/Vision, Hysteria2 mport, AnyTLS pool, plus VMess UDP Cmd 0x02.</p>
             <div class="pill-row">
               <span class="feature-pill">SS 2022</span>
               <span class="feature-pill">VLESS REALITY</span>
-              <span class="feature-pill">gRPC · HTTPUpgrade</span>
+              <span class="feature-pill">TUIC v5</span>
+              <span class="feature-pill">WireGuard WARP</span>
               <span class="feature-pill">Hysteria2</span>
               <span class="feature-pill">AnyTLS UoT v2</span>
             </div>
           </article>
 
           <article class="bento-cell bento-span-6">
-            <span class="cell-kicker" data-i18n="bento.2.k">02 · BINARY RULE ENGINE</span>
-            <h3 class="cell-title" data-i18n="bento.2.t">Native Mihomo .mrs &amp; Clash inline</h3>
-            <p class="cell-desc" data-i18n="bento.2.d">Direct zstd binary decoding of LOUDS Succinct Tries for domain sets and sorted closed ranges for IP CIDRs with strict no-resolve DNS control.</p>
+            <span class="cell-kicker" data-i18n="bento.2.k">02 · BINARY RULE &amp; DNS ENGINE</span>
+            <h3 class="cell-title" data-i18n="bento.2.t">Native .mrs, DoQ DNS &amp; Per-Domain Policy</h3>
+            <p class="cell-desc" data-i18n="bento.2.d">Zstd LOUDS .mrs decoding plus DoH/DoT/DoQ (RFC 9250 quic://), per-domain DNS routing (nameserver-policy / *.cn = server:...), wildcard CNAME hosts, and instant cache flush.</p>
             <div class="pill-row">
               <span class="feature-pill">MRSv1 Zstd</span>
               <span class="feature-pill">LOUDS Trie</span>
@@ -478,9 +479,9 @@
           </article>
 
           <article class="bento-cell bento-span-4">
-            <span class="cell-kicker" data-i18n="bento.3.k">03 · LOGS TO RULES</span>
-            <h3 class="cell-title" data-i18n="bento.3.t">One-Click Rule Creation with Auto-Dedup</h3>
-            <p class="cell-desc" data-i18n="bento.3.d">Inspect full request URLs and async PTR hostnames in Routing Logs, then prepend domain, wildcard root, block, or app rules straight to the top.</p>
+            <span class="cell-kicker" data-i18n="bento.3.k">03 · LOGS TO RULES &amp; QR IMPORT</span>
+            <h3 class="cell-title" data-i18n="bento.3.t">One-Click Rules, QR Scan &amp; Inline Node Edit</h3>
+            <p class="cell-desc" data-i18n="bento.3.d">Inspect full URLs and PTR hosts to prepend deduped rules, scan local QR code images to import nodes, and edit node parameters inline.</p>
           </article>
 
           <article class="bento-cell bento-span-4">
@@ -490,9 +491,9 @@
           </article>
 
           <article class="bento-cell bento-span-4">
-            <span class="cell-kicker" data-i18n="bento.5.k">05 · HTTPS MITM &amp; REWRITE</span>
-            <h3 class="cell-title" data-i18n="bento.5.t">Local CA, Body Regex &amp; cURL Replay</h3>
-            <p class="cell-desc" data-i18n="bento.5.d">Generate and trust a local root CA, inspect decrypted HTTP/HTTPS headers and bodies, rewrite headers/302/body, or replay as cURL.</p>
+            <span class="cell-kicker" data-i18n="bento.5.k">05 · SCRIPT, MAP LOCAL &amp; HAR 1.2</span>
+            <h3 class="cell-title" data-i18n="bento.5.t">Goja JS Runtime, Rewrite Matrix &amp; HAR Export</h3>
+            <p class="cell-desc" data-i18n="bento.5.d">Run Shadowrocket [Script] (http-request/response/cron), [Map Local] mocks, bidirectional [Header/Body Rewrite], and export HTTP/HTTPS captures as HAR 1.2.</p>
           </article>
 
           <article class="bento-cell bento-span-12">
@@ -542,7 +543,7 @@
               </div>
               <div class="nsgo-layer">
                 <span class="nsgo-layer-k" data-i18n="nsgo.l3.k">03 · SELF-BUILT GO CORE</span>
-                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">9 Protocols · LOUDS .mrs · TUN</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">11 Protocols · JS Script · DoQ · TUN</span>
                 <span class="nsgo-layer-d" data-i18n="nsgo.l3.d">Single native executable with instant startup and low RAM usage</span>
               </div>
             </div>
@@ -593,7 +594,7 @@
         <div class="faq-list">
           <div class="faq-item open">
             <button type="button" class="faq-q"><span data-i18n="faq.1.q">Does Nexora bundle or depend on an external Mihomo / Xray binary?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
-            <div class="faq-a" data-i18n="faq.1.a">No. Nexora compiles its own Go networking core directly into the application binary: SOCKS5/HTTP(S)/SS/SS2022/VLESS/VMess/Trojan/Hysteria2/AnyTLS dialers, DNS resolver, MITM engine, TUN stack, and rule matcher all run in-process.</div>
+            <div class="faq-a" data-i18n="faq.1.a">No. Nexora compiles its own Go networking core directly into the application binary: SOCKS5/HTTP(S)/SS/SS2022/VLESS/VMess/Trojan/Hysteria2/AnyTLS/TUIC v5/WireGuard dialers, DoQ DNS resolver, goja script engine, MITM/HAR engine, TUN stack, and rule matcher all run in-process.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q"><span data-i18n="faq.2.q">How do the five routing modes prioritize user rules?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -601,7 +602,7 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q"><span data-i18n="faq.3.q">Which subscription and rule-set formats can I import directly?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
-            <div class="faq-a" data-i18n="faq.3.a">Paste Clash / Mihomo YAML, Shadowrocket .conf or .sgmodule URLs, Base64 subscriptions, or raw node URIs. Remote .mrs binary rule-sets (domain &amp; ipcidr) and Clash type: inline rule-providers are supported natively.</div>
+            <div class="faq-a" data-i18n="faq.3.a">Paste Clash / Mihomo YAML, Shadowrocket .conf or .sgmodule URLs (including [Script], [Map Local], [Header/Body Rewrite], and [Host] DNS policy), scan node QR images, or import raw URIs. Remote .mrs binary rule-sets and Clash type: inline rule-providers are supported natively.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q"><span data-i18n="faq.4.q">How is Nexora related to Reeve (usereeve.si)?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -639,7 +640,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-5"></script>
-  <script src="/app.js?v=20261202-5"></script>
+  <script src="/i18n-data.js?v=20261202-6"></script>
+  <script src="/app.js?v=20261202-6"></script>
 </body>
 </html>

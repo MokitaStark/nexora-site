@@ -89,18 +89,19 @@ IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c4.t">4. Native .mrs Rule-Sets</h3>
-            <p data-i18n="docs.c4.p">Manage .mrs binary rule-sets in Settings.</p>
-            <pre class="code-block">rule-providers:
-  ads_mrs: { type: http, behavior: domain, format: mrs, url: https://example.com/ads.mrs }
-  lan_inline: { type: inline, behavior: ipcidr, payload: ["10.0.0.0/8"] }</pre>
+            <h3 data-i18n="docs.c4.t">4. Native .mrs, DoQ &amp; Per-Domain DNS Policy</h3>
+            <p data-i18n="docs.c4.p">Manage .mrs binary rule-sets, DoQ (quic://), wildcard Hosts, and DNS routing.</p>
+            <pre class="code-block">[Host]
+*.cn = server:223.5.5.5
+*.dev.local = edge.internal
+edge.internal = 127.0.0.10</pre>
           </article>
 
           <article class="doc-card">
-            <h3 data-i18n="docs.c5.t">5. HTTPS MITM &amp; URL Rewrite</h3>
-            <p data-i18n="docs.c5.p">Generate CA, decrypt HTTPS hosts, rewrite headers/body, and replay.</p>
+            <h3 data-i18n="docs.c5.t">5. HTTPS MITM, JS Scripts, Map Local &amp; HAR</h3>
+            <p data-i18n="docs.c5.p">Generate CA, decrypt HTTPS hosts, run goja scripts, map local responses, and export HAR 1.2.</p>
             <pre class="code-block">^https?://.*/beacon\.js - reject-200
-^https?://api\.example\.com/.* "X-Env: staging" req-header</pre>
+^https?://api\.example\.com/v1 type=http-response, requires-body=1, script-path=rewrite.js</pre>
           </article>
 
           <article class="doc-card">
