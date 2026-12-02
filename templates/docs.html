@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · User Guide, Rules &amp; MITM Documentation</title>
+  <meta name="description" content="Nexora user documentation" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="docs">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="./index.html" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="./assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="./assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v{ver}</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="./index.html" data-i18n="nav.home">Overview</a>
+          <a href="./protocols.html" data-i18n="nav.protocols">Protocols</a>
+          <a href="./docs.html" class="active" data-i18n="nav.docs">Docs</a>
+          <a href="./download.html" data-i18n="nav.download">Download</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Feedback</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch Language">中文</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">Get Nexora v{ver}</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="docs.eyebrow">Documentation</span>
+        <h1 class="page-hero-title" data-i18n="docs.title">Architecture, Rules &amp; Operations Guide</h1>
+        <p class="page-hero-desc" data-i18n="docs.desc">Practical workflows for routing, subscriptions, .mrs, and MITM.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="docs-grid">
+          <article class="doc-card">
+            <h3 data-i18n="docs.c1.t">1. Five-Mode Unified Switcher</h3>
+            <p data-i18n="docs.c1.p">Switch seamlessly across five modes.</p>
+            <ul>
+              <li data-i18n-html="docs.c1.l1">Split (PAC)</li>
+              <li data-i18n-html="docs.c1.l2">Proxy / Global</li>
+              <li data-i18n-html="docs.c1.l3">TUN</li>
+            </ul>
+            <pre class="code-block">export HTTP_PROXY=http://127.0.0.1:2333
+export HTTPS_PROXY=http://127.0.0.1:2333
+export ALL_PROXY=socks5://127.0.0.1:2333</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c2.t">2. Subscriptions &amp; Groups</h3>
+            <p data-i18n="docs.c2.p">Import Clash, Shadowrocket, Base64, or raw URIs.</p>
+            <ul>
+              <li data-i18n-html="docs.c2.l1">Custom Groups</li>
+              <li data-i18n-html="docs.c2.l2">Protocol Badges</li>
+            </ul>
+            <pre class="code-block">vless://uuid@edge.example.com:443?security=reality&amp;type=grpc&amp;serviceName=Gun#JP-gRPC</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c3.t">3. Routing Logs to Rules</h3>
+            <p data-i18n="docs.c3.p">One-click prepend and auto-dedup from Routing Logs.</p>
+            <pre class="code-block">DOMAIN-SUFFIX,anthropic.com,Proxy
+PROCESS-NAME,Cursor,AI-Group
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c4.t">4. Native .mrs Rule-Sets</h3>
+            <p data-i18n="docs.c4.p">Manage .mrs binary rule-sets in Settings.</p>
+            <pre class="code-block">rule-providers:
+  ads_mrs: { type: http, behavior: domain, format: mrs, url: https://example.com/ads.mrs }
+  lan_inline: { type: inline, behavior: ipcidr, payload: ["10.0.0.0/8"] }</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c5.t">5. HTTPS MITM &amp; URL Rewrite</h3>
+            <p data-i18n="docs.c5.p">Generate CA, decrypt HTTPS hosts, rewrite headers/body, and replay.</p>
+            <pre class="code-block">^https?://.*/beacon\.js - reject-200
+^https?://api\.example\.com/.* "X-Env: staging" req-header</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c6.t">6. Proxy Chains &amp; SS 2022 EIH</h3>
+            <p data-i18n="docs.c6.p">Compose multi-hop relays and multi-user EIH.</p>
+            <pre class="code-block">ss://2022-blake3-aes-256-gcm:iPSK_B64:uPSK_B64@relay.example.com:8388#SS22-EIH</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora Desktop Network Workbench · Built in Go</span>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="nav.home">Overview</a>
+        <a href="./protocols.html" data-i18n="footer.protocols">Protocols</a>
+        <a href="./download.html" data-i18n="footer.download">Download</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve Family (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

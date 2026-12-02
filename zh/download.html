@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark" data-locale="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · 下载 macOS 与 Windows 官方桌面端</title>
+  <meta name="description" content="获取 Nexora 官方跨平台桌面端安装包，覆盖 macOS（Apple Silicon / Intel）与 Windows（x64 / ARM64 含 WinTun 驱动支持）。" />
+  <link rel="canonical" href="https://nexora.usereeve.si/zh/download" />
+  <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/download" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/download" />
+  <link rel="alternate" hreflang="x-default" href="https://nexora.usereeve.si/download" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexora" />
+  <meta property="og:url" content="https://nexora.usereeve.si/zh/download" />
+  <meta property="og:title" content="Nexora · 下载 macOS 与 Windows 官方桌面端" />
+  <meta property="og:description" content="获取 Nexora 官方跨平台桌面端安装包，覆盖 macOS（Apple Silicon / Intel）与 Windows（x64 / ARM64 含 WinTun 驱动支持）。" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-2" />
+</head>
+<body data-page="download">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/zh/" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v<span class="live-version-num">0.1.0</span></span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/zh/" data-i18n="nav.home">概览</a>
+          <a href="/zh/protocols" data-i18n="nav.protocols">协议矩阵</a>
+          <a href="/zh/docs" data-i18n="nav.docs">使用文档</a>
+          <a href="/zh/download" class="active" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="dl.eyebrow">官方发布</span>
+        <h1 class="page-hero-title" data-i18n="dl.title">下载 Nexora 桌面端 v0.1.0</h1>
+        <p class="page-hero-desc" data-i18n="dl.desc">从 MokitaStark/nexora-releases 获取跨平台构建。单应用开箱即用，零外部运行时依赖。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="bezel-shell" style="margin-bottom:24px">
+          <div class="sim-box" style="padding:16px 20px">
+            <span style="font-size:13.5px;color:var(--text-secondary)" data-i18n="dl.note">说明：当前处于 v0.1.0 公开预览准备期，签名的 .dmg / .exe 安装包构建上传后将直接显示于 GitHub Releases 下载页。</span>
+          </div>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card" id="dl-mac-arm64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.mac_arm.title">macOS · Apple Silicon (arm64)</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
+            </div>
+            <div class="dl-card-meta">darwin_arm64 · .dmg / .app · macOS 13.0+</div>
+            <p class="cell-desc" data-i18n="dl.mac_arm.desc">适用于搭载 M1 至 M4 芯片且运行 macOS 13.0+ 的 Mac，内置原生 utun 与钥匙串证书引导。</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+              <a class="btn btn-secondary btn-sm" href="/zh/docs" data-i18n="dl.btn.docs">查看安装与上手文档</a>
+            </div>
+          </article>
+
+          <article class="dl-card" id="dl-mac-x64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.mac_x64.title">macOS · Intel (x64)</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
+            </div>
+            <div class="dl-card-meta">darwin_x64 · .dmg / .app · macOS 13.0+</div>
+            <p class="cell-desc" data-i18n="dl.mac_x64.desc">适用于 Intel x86_64 架构 Mac（macOS 13.0+），完整支持 PAC 智能旁路、系统代理与 MITM。</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+            </div>
+          </article>
+
+          <article class="dl-card" id="dl-win-x64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.win_x64.title">Windows · x64 (64 位)</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
+            </div>
+            <div class="dl-card-meta">windows_x64 · .exe · Windows 10/11</div>
+            <p class="cell-desc" data-i18n="dl.win_x64.desc">适用于 Windows 10 / 11 桌面电脑，支持系统代理、PAC 旁路与 WinTun L3 虚拟网卡透明接管。</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+            </div>
+          </article>
+
+          <article class="dl-card" id="dl-win-arm64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.win_arm.title">Windows · ARM64</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">已为您匹配当前平台</span>
+            </div>
+            <div class="dl-card-meta">windows_arm64 · .exe · Windows 11 ARM</div>
+            <p class="cell-desc" data-i18n="dl.win_arm.desc">专为 Snapdragon ARM64 笔记本编译的原生版本，完整携带协议内核与规则引擎。</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">前往 GitHub Releases</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora 跨平台桌面网络工作台 · 基于 Go 原生构建</span>
+      <div class="footer-links">
+        <a href="/zh/" data-i18n="nav.home">概览</a>
+        <a href="/zh/protocols" data-i18n="footer.protocols">协议矩阵</a>
+        <a href="/zh/docs" data-i18n="footer.docs">使用文档</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve 产品家族 (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261202-2"></script>
+  <script src="/app.js?v=20261202-2"></script>
+</body>
+</html>

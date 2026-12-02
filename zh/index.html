@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark" data-locale="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · 跨平台原生网络代理、智能分流与抓包调试客户端</title>
+  <meta name="description" content="Nexora 是基于 Go 与原生组件打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS 与原生 .mrs 二进制规则集。" />
+  <link rel="canonical" href="https://nexora.usereeve.si/zh/" />
+  <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://nexora.usereeve.si/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexora" />
+  <meta property="og:url" content="https://nexora.usereeve.si/zh/" />
+  <meta property="og:title" content="Nexora · 跨平台原生网络代理、智能分流与抓包调试客户端" />
+  <meta property="og:description" content="Nexora 是基于 Go 与原生组件打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS 与原生 .mrs 二进制规则集。" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-2" />
+</head>
+<body data-page="home">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/zh/" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v0.1.0</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/zh/" class="active" data-i18n="nav.home">概览</a>
+          <a href="/zh/protocols" data-i18n="nav.protocols">协议矩阵</a>
+          <a href="/zh/docs" data-i18n="nav.docs">使用文档</a>
+          <a href="/zh/download" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases" title="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.0</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <a class="release-pill" href="/zh/download">
+            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 预览版</span>
+            <span data-i18n="hero.pill.text">自研 Go 原生内核 · SS 2022 + VLESS REALITY + AnyTLS + 原生 MRS</span>
+          </a>
+
+          <h1 class="hero-title">
+            <span class="hero-title-main" data-i18n="hero.title.1">零外挂内核。</span><br />
+            <span class="hero-title-muted" data-i18n="hero.title.2">精密分流与抓包控制台。</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">面向 macOS 与 Windows 的跨平台自研代理、智能分流与 HTTPS MITM 调试桌面端。内置现代代理协议、微秒级 .mrs 二进制规则引擎、日志一键加规则与原生多跳代理链。</p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="/zh/download" data-i18n="hero.cta.primary">下载桌面端 v0.1.0</a>
+            <a class="btn btn-secondary" href="/zh/protocols" data-i18n="hero.cta.secondary">查看协议能力矩阵</a>
+          </div>
+
+          <div class="hero-metrics">
+            <span><span class="dot"></span><span data-i18n="hero.m.1">零外部内核进程依赖</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.2">9 大现代出站协议全自研</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.3">TCP + UDP + macOS utun / WinTun</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.4">兼容 Clash YAML 与 Shadowrocket</span></span>
+          </div>
+        </div>
+
+        <div class="workbench-stage">
+          <div class="wb-mode-bar" role="tablist" aria-label="Workbench Showcase Tabs">
+            <button type="button" class="wb-mode-btn active" data-wb-target="dashboard"><span class="cmd">01</span><span data-i18n="wb.mode.dash">遥测与五模式</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="proxies"><span class="cmd">02</span><span data-i18n="wb.mode.proxies">订阅与节点</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="logs"><span class="cmd">03</span><span data-i18n="wb.mode.logs">分流日志</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="mitm"><span class="cmd">04</span><span data-i18n="wb.mode.mitm">抓包与 MITM</span></button>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="workbench-window">
+              <aside class="wb-sidebar">
+                <div class="wb-sidebar-top">
+                  <div class="traffic-lights"><span class="tl tl-red"></span><span class="tl tl-yellow"></span><span class="tl tl-green"></span></div>
+                </div>
+                <div class="wb-app-brand">
+                  <img class="brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="20" height="20" style="border-radius:5px" />
+                  <img class="brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="20" height="20" style="border-radius:5px" />
+                  <span>Nexora</span>
+                </div>
+                <div class="wb-nav-list">
+                  <div class="wb-nav-group-label" data-i18n="wb.nav.overview">总览</div>
+                  <button type="button" class="wb-nav-item active" data-wb-target="dashboard"><span data-i18n="wb.nav.dash">仪表盘</span></button>
+                  <div class="wb-nav-group-label" data-i18n="wb.nav.routing">路由与调度</div>
+                  <button type="button" class="wb-nav-item" data-wb-target="proxies"><span data-i18n="wb.nav.proxies">节点与订阅</span><span class="wb-nav-badge">99</span></button>
+                  <button type="button" class="wb-nav-item" data-wb-target="logs"><span data-i18n="wb.nav.rules">分流规则</span><span class="wb-nav-badge">519</span></button>
+                  <div class="wb-nav-group-label" data-i18n="wb.nav.audit">审计与抓包</div>
+                  <button type="button" class="wb-nav-item" data-wb-target="logs"><span data-i18n="wb.nav.logs">分流日志</span><span class="wb-nav-badge">1.3k</span></button>
+                  <button type="button" class="wb-nav-item" data-wb-target="mitm"><span data-i18n="wb.nav.mitm">抓包与 MITM</span></button>
+                </div>
+                <div class="wb-status-pill">
+                  <div class="wb-status-row"><span style="display:inline-flex;align-items:center;gap:6px"><span class="status-dot"></span><span data-i18n="wb.status.running">内核运行中 · :2333</span></span></div>
+                  <div class="wb-status-row" style="color:var(--text-muted)"><span id="wbStatusMode">Split · Rules First</span></div>
+                </div>
+              </aside>
+
+              <div class="wb-main">
+                <div class="wb-topbar">
+                  <div class="mono" style="font-size:12px;color:var(--text-secondary)">103.82.14.22 · Tokyo · AnyTLS</div>
+                  <div class="wb-seg-five" role="group" aria-label="Routing Modes">
+                    <button type="button" class="wb-seg-btn active" data-routing-mode="split" data-i18n="wb.seg.split">分流</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="proxy" data-i18n="wb.seg.proxy">代理</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="global" data-i18n="wb.seg.global">全局</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="tun" data-i18n="wb.seg.tun">TUN</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="direct" data-i18n="wb.seg.direct">直连</button>
+                  </div>
+                </div>
+
+                <!-- Pane 1: Dashboard -->
+                <div class="wb-pane active" data-wb-pane="dashboard">
+                  <div class="wb-cards-2">
+                    <div class="wb-card">
+                      <div class="wb-card-head"><span data-i18n="wb.dash.down">实时下行吞吐</span><span class="mono">42.6 MB/s</span></div>
+                      <div class="wb-metric-big tabular">12.8 MB/s</div>
+                      <div class="wb-spark-bars" id="wbDownSpark">
+                        <span class="wb-spark-bar" style="height:24px"></span><span class="wb-spark-bar" style="height:31px"></span><span class="wb-spark-bar" style="height:22px"></span><span class="wb-spark-bar" style="height:40px"></span><span class="wb-spark-bar" style="height:34px"></span>
+                        <span class="wb-spark-bar" style="height:28px"></span><span class="wb-spark-bar" style="height:46px"></span><span class="wb-spark-bar" style="height:38px"></span><span class="wb-spark-bar" style="height:29px"></span><span class="wb-spark-bar" style="height:35px"></span>
+                        <span class="wb-spark-bar" style="height:44px"></span><span class="wb-spark-bar" style="height:26px"></span><span class="wb-spark-bar" style="height:32px"></span><span class="wb-spark-bar" style="height:48px"></span><span class="wb-spark-bar" style="height:37px"></span>
+                        <span class="wb-spark-bar" style="height:25px"></span><span class="wb-spark-bar" style="height:39px"></span><span class="wb-spark-bar" style="height:42px"></span><span class="wb-spark-bar" style="height:30px"></span><span class="wb-spark-bar" style="height:45px"></span>
+                      </div>
+                    </div>
+                    <div class="wb-card">
+                      <div class="wb-card-head"><span data-i18n="wb.dash.up">出口 IP 与上行</span><span class="mono">2.14 GB</span></div>
+                      <div class="wb-metric-big tabular">1.9 MB/s</div>
+                      <div class="wb-spark-bars" id="wbUpSpark">
+                        <span class="wb-spark-bar is-up" style="height:14px"></span><span class="wb-spark-bar is-up" style="height:18px"></span><span class="wb-spark-bar is-up" style="height:12px"></span><span class="wb-spark-bar is-up" style="height:26px"></span><span class="wb-spark-bar is-up" style="height:20px"></span>
+                        <span class="wb-spark-bar is-up" style="height:16px"></span><span class="wb-spark-bar is-up" style="height:28px"></span><span class="wb-spark-bar is-up" style="height:21px"></span><span class="wb-spark-bar is-up" style="height:15px"></span><span class="wb-spark-bar is-up" style="height:19px"></span>
+                        <span class="wb-spark-bar is-up" style="height:25px"></span><span class="wb-spark-bar is-up" style="height:14px"></span><span class="wb-spark-bar is-up" style="height:22px"></span><span class="wb-spark-bar is-up" style="height:31px"></span><span class="wb-spark-bar is-up" style="height:24px"></span>
+                        <span class="wb-spark-bar is-up" style="height:13px"></span><span class="wb-spark-bar is-up" style="height:20px"></span><span class="wb-spark-bar is-up" style="height:27px"></span><span class="wb-spark-bar is-up" style="height:17px"></span><span class="wb-spark-bar is-up" style="height:29px"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wb-card">
+                    <div class="wb-card-head"><span data-i18n="wb.dash.events">实时路由命中流</span><span class="mono">MRS + Inline Active</span></div>
+                    <div class="wb-row-list">
+                      <div class="wb-row"><span class="mono">Cursor · api.openai.com:443</span><span class="proto-tag is-reality">RULE-SET · ai_mrs</span><span class="mono" style="color:var(--accent)">JP-Reality-01</span></div>
+                      <div class="wb-row"><span class="mono">git · github.com:443</span><span class="proto-tag is-anytls">DOMAIN-SUFFIX</span><span class="mono" style="color:var(--accent)">SG-AnyTLS-02</span></div>
+                      <div class="wb-row"><span class="mono">Chrome · doubleclick.net:443</span><span class="proto-tag is-reject">RULE-SET · ads_mrs</span><span class="mono" style="color:var(--red)">REJECT</span></div>
+                      <div class="wb-row"><span class="mono">curl · 192.168.1.1:80</span><span class="proto-tag">IP-CIDR (no-resolve)</span><span class="mono" style="color:var(--green)">DIRECT</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 2: Proxies & Subscriptions -->
+                <div class="wb-pane" data-wb-pane="proxies">
+                  <div class="wb-card">
+                    <div class="wb-card-head">
+                      <span data-i18n="wb.proxies.title">活跃策略组 · 自动选择</span>
+                      <button type="button" class="mini-action-btn" id="wbBatchPingBtn" data-i18n="wb.proxies.ping">批量测速选优</button>
+                    </div>
+                    <div class="wb-node-grid">
+                      <button type="button" class="wb-node-card selected" data-node-name="JP-Reality-01">
+                        <div class="wb-node-top"><span>JP-Reality-01</span><span class="delay-text">42ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-reality">VLESS · REALITY</span><span class="mono" style="font-size:10px;color:var(--text-muted)">Vision</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="HK-AnyTLS-02">
+                        <div class="wb-node-top"><span>HK-AnyTLS-02</span><span class="delay-text">36ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-anytls">AnyTLS</span><span class="mono" style="font-size:10px;color:var(--text-muted)">UoT v2</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="US-Hy2-Hop">
+                        <div class="wb-node-top"><span>US-Hy2-Hop</span><span class="delay-text is-mid">124ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-hy2">Hysteria2</span><span class="mono" style="font-size:10px;color:var(--text-muted)">mport</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="SG-SS2022-EIH">
+                        <div class="wb-node-top"><span>SG-SS2022-EIH</span><span class="delay-text">58ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-ss22">SS 2022</span><span class="mono" style="font-size:10px;color:var(--text-muted)">BLAKE3</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="DE-VLESS-gRPC">
+                        <div class="wb-node-top"><span>DE-VLESS-gRPC</span><span class="delay-text is-mid">138ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-reality">VLESS · gRPC</span><span class="mono" style="font-size:10px;color:var(--text-muted)">ALPN h2</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="TW-Trojan-HU">
+                        <div class="wb-node-top"><span>TW-Trojan-HU</span><span class="delay-text">49ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag">Trojan · HTTPUpgrade</span><span class="mono" style="font-size:10px;color:var(--text-muted)">TLS</span></div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 3: Routing Logs -->
+                <div class="wb-pane" data-wb-pane="logs">
+                  <div class="wb-card">
+                    <div class="wb-card-head">
+                      <span data-i18n="wb.logs.title">实时分流日志流（支持局部滚动）</span>
+                      <span class="mono" style="font-size:11px;color:var(--text-muted)" data-i18n="wb.logs.hint">点击右侧按钮可直接置顶加入分流规则并自动去重</span>
+                    </div>
+                    <div class="wb-row-list">
+                      <div class="wb-row">
+                        <span class="mono">claude · https://api.anthropic.com/v1/messages</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="*.anthropic.com -> Proxy">+ *.anthropic.com</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">Safari · https://registry.npmjs.org/blake3</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="registry.npmjs.org -> Proxy">+ registry.npmjs.org</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">curl · 172.16.40.10:8080 (internal-git.local)</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="internal-git.local -> DIRECT">+ DIRECT</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">Chrome · ads.doubleclick.net:443</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="ads.doubleclick.net -> REJECT">+ REJECT</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 4: MITM Capture -->
+                <div class="wb-pane" data-wb-pane="mitm">
+                  <div class="wb-card">
+                    <div class="wb-card-head">
+                      <span data-i18n="wb.mitm.title">HTTPS 解密抓包与重写联动</span>
+                      <button type="button" class="mini-action-btn" id="wbCopyCurlBtn" data-i18n="wb.mitm.curl">复制 cURL</button>
+                    </div>
+                    <div class="wb-row-list">
+                      <div class="wb-row"><span class="mono" style="color:var(--green)">GET 200</span><span class="mono">https://api.openai.com/v1/models</span><span class="mono" style="color:var(--text-muted)">84ms · 6.4 KB</span></div>
+                      <div class="wb-row"><span class="mono" style="color:var(--amber)">POST 302</span><span class="mono">https://login.example.com/oauth/authorize</span><span class="mono" style="color:var(--text-muted)">header-rewrite</span></div>
+                      <div class="wb-row"><span class="mono" style="color:var(--red)">GET 403</span><span class="mono">https://telemetry.vendor.com/v2/beacon</span><span class="mono" style="color:var(--red)">REJECT-200</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-strip">
+        <div class="container">
+          <div class="specs-grid">
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.1.val">零外挂</div>
+              <div class="spec-stat-label" data-i18n="specs.1.label">单进程全自研内核</div>
+              <div class="spec-stat-sub" data-i18n="specs.1.sub">代理协议、DoH/Fake-IP、TUN 与 MITM 同进程直连</div>
+            </div>
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.2.val">9 类</div>
+              <div class="spec-stat-label" data-i18n="specs.2.label">现代出站协议支持</div>
+              <div class="spec-stat-sub" data-i18n="specs.2.sub">SS 2022、VLESS REALITY、Hy2、AnyTLS、Trojan、VMess</div>
+            </div>
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.3.val">O(log N)</div>
+              <div class="spec-stat-label" data-i18n="specs.3.label">原生 .mrs 二进制引擎</div>
+              <div class="spec-stat-sub" data-i18n="specs.3.sub">LOUDS Succinct Trie 域名树与有序 IP 闭区间</div>
+            </div>
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.4.val">五模式</div>
+              <div class="spec-stat-label" data-i18n="specs.4.label">统一切换与规则优先</div>
+              <div class="spec-stat-sub" data-i18n="specs.4.sub">分流、代理、全局、TUN 虚拟网卡与直连</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compat-strip">
+        <div class="container">
+          <p class="compat-heading" data-i18n="compat.heading">原生兼容主流订阅格式、二进制规则生态与系统接管机制</p>
+          <div class="compat-groups">
+            <span class="compat-item" data-i18n-html="compat.1"><strong>Clash / Mihomo</strong> YAML 与 <code>.mrs</code></span>
+            <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code> 与 <code>.sgmodule</code></span>
+            <span class="compat-item" data-i18n-html="compat.3"><strong>SIP022 / SIP023</strong> SS 2022 含 EIH</span>
+            <span class="compat-item" data-i18n-html="compat.4"><strong>VLESS</strong> REALITY 与 Vision</span>
+            <span class="compat-item" data-i18n-html="compat.5"><strong>gRPC</strong> 与 HTTPUpgrade</span>
+            <span class="compat-item" data-i18n-html="compat.6"><strong>macOS</strong> utun 与 <strong>Windows</strong> WinTun</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="bento.eyebrow">核心架构</span>
+          <h2 class="section-title" data-i18n="bento.title">为工程精度打造的一体化网络仪器。</h2>
+          <p class="section-desc" data-i18n="bento.desc">不拉起外部黑盒进程，不依赖脆弱的控制 API。每一条 TCP/UDP 链路都在同一内存空间内完成规则匹配、进程归因、DNS 决策与实时遥测。</p>
+        </div>
+
+        <div class="arch-bento">
+          <article class="bento-cell bento-span-6">
+            <span class="cell-kicker" data-i18n="bento.1.k">01 · 全协议自研内核</span>
+            <h3 class="cell-title" data-i18n="bento.1.t">Shadowsocks 2022、REALITY、Hysteria2 与 AnyTLS</h3>
+            <p class="cell-desc" data-i18n="bento.1.d">完整实现 SIP022/SIP023 BLAKE3 子密钥派生与多用户 EIH、VLESS uTLS/Vision、QUIC 端口跳跃、AnyTLS 多路复用，并支持 gRPC 与 HTTPUpgrade 传输层。</p>
+            <div class="pill-row">
+              <span class="feature-pill">SS 2022</span>
+              <span class="feature-pill">VLESS REALITY</span>
+              <span class="feature-pill">gRPC · HTTPUpgrade</span>
+              <span class="feature-pill">Hysteria2</span>
+              <span class="feature-pill">AnyTLS UoT v2</span>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-span-6">
+            <span class="cell-kicker" data-i18n="bento.2.k">02 · 二进制规则集引擎</span>
+            <h3 class="cell-title" data-i18n="bento.2.t">Mihomo 原生 .mrs 与 Clash inline 原位展开</h3>
+            <p class="cell-desc" data-i18n="bento.2.d">零外部二进制依赖直接解压解码 zstd .mrs 域名前缀树与 IP CIDR 区间表，严格落实 no-resolve 免解析语义，设置页支持即时刷新与条目数监测。</p>
+            <div class="pill-row">
+              <span class="feature-pill">MRSv1 Zstd</span>
+              <span class="feature-pill">LOUDS Trie</span>
+              <span class="feature-pill">type: inline</span>
+              <span class="feature-pill">no-resolve</span>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-span-4">
+            <span class="cell-kicker" data-i18n="bento.3.k">03 · 所见即所得分流</span>
+            <h3 class="cell-title" data-i18n="bento.3.t">分流日志一键置顶加规则与自动去重</h3>
+            <p class="cell-desc" data-i18n="bento.3.d">连接日志完整展示请求 URL 与异步反解域名，点击展开即可将精确域名、*.根域名或应用进程规则置顶加入分流列表并自动去重。</p>
+          </article>
+
+          <article class="bento-cell bento-span-4">
+            <span class="cell-kicker" data-i18n="bento.4.k">04 · 多跳代理链编排</span>
+            <h3 class="cell-title" data-i18n="bento.4.t">顺序串联、故障转移与负载均衡</h3>
+            <p class="cell-desc" data-i18n="bento.4.d">可将订阅节点与自建节点混编为原生多跳隧道，或组建分层故障转移与轮询负载池。</p>
+          </article>
+
+          <article class="bento-cell bento-span-4">
+            <span class="cell-kicker" data-i18n="bento.5.k">05 · HTTPS MITM 与重写</span>
+            <h3 class="cell-title" data-i18n="bento.5.t">本地根证书、响应体正则与 cURL 重放</h3>
+            <p class="cell-desc" data-i18n="bento.5.d">内置 CA 生成与信任引导，抓包条目可展开请求/响应头与正文，支持 Header/302/Body Rewrite 与一键导出 cURL / 本地代理重放。</p>
+          </article>
+
+          <article class="bento-cell bento-span-12">
+            <span class="cell-kicker" data-i18n="bento.6.k">06 · 全平台流量接管</span>
+            <h3 class="cell-title" data-i18n="bento.6.t">PAC 智能旁路、系统代理与虚拟网卡 TUN</h3>
+            <p class="cell-desc" data-i18n="bento.6.d">支持直连原生不进内核的 PAC 智能旁路、系统全局代理、macOS utun 与 Windows WinTun 透明接管，或仅走本地 Mixed :2333 端口。</p>
+            <div class="pill-row">
+              <span class="feature-pill">PAC Bypass</span>
+              <span class="feature-pill">macOS utun</span>
+              <span class="feature-pill">Windows WinTun</span>
+              <span class="feature-pill">Wi-Fi Scenes</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="sim.eyebrow">交互式规则模拟器</span>
+          <h2 class="section-title" data-i18n="sim.title">直接在浏览器里体验 Nexora 规则引擎匹配过程。</h2>
+          <p class="section-desc" data-i18n="sim.desc">输入任意域名、IPv4/IPv6 地址或「进程:域名」，即时模拟查看 .mrs 二进制规则树、Clash inline 规则、GeoIP 与进程规则的命中路径。</p>
+        </div>
+
+        <div class="bezel-shell">
+          <div class="sim-box">
+            <div class="sim-input-row">
+              <input id="simInput" class="sim-input" type="text" value="api.openai.com" aria-label="Rule Match Query" />
+              <button type="button" id="simRunBtn" class="btn btn-primary btn-sm" data-i18n="sim.btn">模拟匹配</button>
+            </div>
+            <div class="sim-presets">
+              <button type="button" class="sim-chip" data-sim-preset="api.openai.com">api.openai.com</button>
+              <button type="button" class="sim-chip" data-sim-preset="curl:api.anthropic.com">curl:api.anthropic.com</button>
+              <button type="button" class="sim-chip" data-sim-preset="ads.doubleclick.net">ads.doubleclick.net</button>
+              <button type="button" class="sim-chip" data-sim-preset="192.168.1.1">192.168.1.1</button>
+              <button type="button" class="sim-chip" data-sim-preset="bilibili.com">bilibili.com</button>
+            </div>
+            <div class="sim-result">
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.target">测试输入</span><span class="sim-res-v" id="simOutTarget">api.openai.com</span></div>
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.rule">命中规则</span><span class="sim-res-v" id="simOutRule">RULE-SET,ai_proxy_mrs</span></div>
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.source">内核引擎层</span><span class="sim-res-v" id="simOutSource">Native .mrs Binary DomainSet</span></div>
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.action">最终出站</span><span class="sim-res-v" style="color:var(--accent)" id="simOutAction">Proxy -> JP-Reality-01</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow" data-i18n="faq.eyebrow">常见问题</span>
+          <h2 class="section-title" data-i18n="faq.title">工程设计细节问答</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q"><span data-i18n="faq.1.q">Nexora 需要外挂 Mihomo 或 Xray 二进制吗？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.1.a">不需要。Nexora 的所有出站协议（SS / SS 2022 / VLESS REALITY / Hysteria2 / AnyTLS / Trojan / VMess / SOCKS5 / HTTP）、DoH DNS、MITM、TUN 与规则匹配引擎全部使用 Go 原生编写并内嵌于主程序之中。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span data-i18n="faq.2.q">五种模式切换后，原本自定义的分流规则还会生效吗？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.2.a">会的。在分流、代理、全局、TUN 与直连五种模式下，用户显式配置的分流规则与规则集始终享有最高优先级，确保内网直连、广告拦截或指定进程策略不会因为切换模式而失效。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span data-i18n="faq.3.q">直接支持导入哪些订阅与规则格式？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.3.a">支持 Clash / Mihomo YAML、Shadowrocket .conf 与 .sgmodule 模块、Base64 订阅内容以及单行/批量 URI 分享链接。同时支持 Clash type: inline 内联规则集与 Mihomo .mrs 二进制规则集。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span data-i18n="faq.4.q">Nexora 与 Reeve（usereeve.si）是什么关系？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.4.a">Nexora 与 Reeve 同属 MokitaStark 产品矩阵，沿袭相同的 Go 原生桌面架构与克制精密的工程视觉规范，均坚持本地优先（Local-First）与零外部运行时依赖。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="cta-panel">
+          <h2 data-i18n="cta.title">准备好切换一套更纯净快速的代理控制台了吗？</h2>
+          <p data-i18n="cta.desc">下载适用于 macOS 或 Windows 的 Nexora v0.1.0，在一个窗口内掌控协议链路、规则命中与流量调试。</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="/zh/download" data-i18n="cta.primary">下载 v0.1.0</a>
+            <a class="btn btn-secondary" href="/zh/docs" data-i18n="cta.secondary">阅读使用文档</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora 跨平台桌面网络工作台 · 基于 Go 原生构建</span>
+      <div class="footer-links">
+        <a href="/zh/protocols" data-i18n="footer.protocols">协议矩阵</a>
+        <a href="/zh/docs" data-i18n="footer.docs">使用文档</a>
+        <a href="/zh/download" data-i18n="footer.download">下载</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve 产品家族 (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261202-2"></script>
+  <script src="/app.js?v=20261202-2"></script>
+</body>
+</html>

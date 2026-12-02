@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · Cross-Platform Native Proxy, Smart Routing &amp; MITM Workbench</title>
+  <meta name="description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, native .mrs rule-sets, and zero-external-core execution." />
+  <link rel="canonical" href="https://nexora.usereeve.si/" />
+  <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://nexora.usereeve.si/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexora" />
+  <meta property="og:url" content="https://nexora.usereeve.si/" />
+  <meta property="og:title" content="Nexora · Cross-Platform Native Proxy, Smart Routing &amp; MITM Workbench" />
+  <meta property="og:description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, native .mrs rule-sets, and zero-external-core execution." />
+  <meta property="og:locale" content="en_US" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-2" />
+</head>
+<body data-page="home">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v0.1.0</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/" class="active" data-i18n="nav.home">Overview</a>
+          <a href="/protocols" data-i18n="nav.protocols">Protocols</a>
+          <a href="/docs" data-i18n="nav.docs">Docs</a>
+          <a href="/download" data-i18n="nav.download">Download</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Feedback</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases" title="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="切换到简体中文">中文</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.1.0</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <a class="release-pill" href="/download">
+            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 Preview</span>
+            <span data-i18n="hero.pill.text">Self-Built Go Core · SS 2022 + VLESS REALITY + AnyTLS + Native MRS</span>
+          </a>
+
+          <h1 class="hero-title">
+            <span class="hero-title-main" data-i18n="hero.title.1">Native Speed.</span><br />
+            <span class="hero-title-muted" data-i18n="hero.title.2">Precision Routing &amp; MITM.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">A zero-external-dependency desktop network workbench for macOS and Windows. Built-in modern proxy protocols, microsecond .mrs rule evaluation, one-click log rules, multi-hop chains, and local HTTPS debugging.</p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="/download" data-i18n="hero.cta.primary">Download Desktop v0.1.0</a>
+            <a class="btn btn-secondary" href="/protocols" data-i18n="hero.cta.secondary">Explore Protocol Matrix</a>
+          </div>
+
+          <div class="hero-metrics">
+            <span><span class="dot"></span><span data-i18n="hero.m.1">Zero external core binaries</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.2">9 modern outbound protocols</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.3">TCP + UDP + WinTun &amp; macOS utun</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.4">Native .mrs &amp; Shadowrocket compatible</span></span>
+          </div>
+        </div>
+
+        <div class="workbench-stage">
+          <div class="wb-mode-bar" role="tablist" aria-label="Workbench Showcase Tabs">
+            <button type="button" class="wb-mode-btn active" data-wb-target="dashboard"><span class="cmd">01</span><span data-i18n="wb.mode.dash">Telemetry &amp; Modes</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="proxies"><span class="cmd">02</span><span data-i18n="wb.mode.proxies">Subscriptions &amp; Nodes</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="logs"><span class="cmd">03</span><span data-i18n="wb.mode.logs">Routing Logs</span></button>
+            <button type="button" class="wb-mode-btn" data-wb-target="mitm"><span class="cmd">04</span><span data-i18n="wb.mode.mitm">MITM Capture</span></button>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="workbench-window">
+              <aside class="wb-sidebar">
+                <div class="wb-sidebar-top">
+                  <div class="traffic-lights"><span class="tl tl-red"></span><span class="tl tl-yellow"></span><span class="tl tl-green"></span></div>
+                </div>
+                <div class="wb-app-brand">
+                  <img class="brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="20" height="20" style="border-radius:5px" />
+                  <img class="brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="20" height="20" style="border-radius:5px" />
+                  <span>Nexora</span>
+                </div>
+                <div class="wb-nav-list">
+                  <div class="wb-nav-group-label" data-i18n="wb.nav.overview">Overview</div>
+                  <button type="button" class="wb-nav-item active" data-wb-target="dashboard"><span data-i18n="wb.nav.dash">Dashboard</span></button>
+                  <div class="wb-nav-group-label" data-i18n="wb.nav.routing">Routing</div>
+                  <button type="button" class="wb-nav-item" data-wb-target="proxies"><span data-i18n="wb.nav.proxies">Proxies &amp; Subs</span><span class="wb-nav-badge">99</span></button>
+                  <button type="button" class="wb-nav-item" data-wb-target="logs"><span data-i18n="wb.nav.rules">Rules</span><span class="wb-nav-badge">519</span></button>
+                  <div class="wb-nav-group-label" data-i18n="wb.nav.audit">Audit &amp; Capture</div>
+                  <button type="button" class="wb-nav-item" data-wb-target="logs"><span data-i18n="wb.nav.logs">Routing Logs</span><span class="wb-nav-badge">1.3k</span></button>
+                  <button type="button" class="wb-nav-item" data-wb-target="mitm"><span data-i18n="wb.nav.mitm">Capture &amp; MITM</span></button>
+                </div>
+                <div class="wb-status-pill">
+                  <div class="wb-status-row"><span style="display:inline-flex;align-items:center;gap:6px"><span class="status-dot"></span><span data-i18n="wb.status.running">Core Active · :2333</span></span></div>
+                  <div class="wb-status-row" style="color:var(--text-muted)"><span id="wbStatusMode">Split · Rules First</span></div>
+                </div>
+              </aside>
+
+              <div class="wb-main">
+                <div class="wb-topbar">
+                  <div class="mono" style="font-size:12px;color:var(--text-secondary)">103.82.14.22 · Tokyo · AnyTLS</div>
+                  <div class="wb-seg-five" role="group" aria-label="Routing Modes">
+                    <button type="button" class="wb-seg-btn active" data-routing-mode="split" data-i18n="wb.seg.split">Split</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="proxy" data-i18n="wb.seg.proxy">Proxy</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="global" data-i18n="wb.seg.global">Global</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="tun" data-i18n="wb.seg.tun">TUN</button>
+                    <button type="button" class="wb-seg-btn" data-routing-mode="direct" data-i18n="wb.seg.direct">Direct</button>
+                  </div>
+                </div>
+
+                <!-- Pane 1: Dashboard -->
+                <div class="wb-pane active" data-wb-pane="dashboard">
+                  <div class="wb-cards-2">
+                    <div class="wb-card">
+                      <div class="wb-card-head"><span data-i18n="wb.dash.down">Downlink Throughput</span><span class="mono">42.6 MB/s</span></div>
+                      <div class="wb-metric-big tabular">12.8 MB/s</div>
+                      <div class="wb-spark-bars" id="wbDownSpark">
+                        <span class="wb-spark-bar" style="height:24px"></span><span class="wb-spark-bar" style="height:31px"></span><span class="wb-spark-bar" style="height:22px"></span><span class="wb-spark-bar" style="height:40px"></span><span class="wb-spark-bar" style="height:34px"></span>
+                        <span class="wb-spark-bar" style="height:28px"></span><span class="wb-spark-bar" style="height:46px"></span><span class="wb-spark-bar" style="height:38px"></span><span class="wb-spark-bar" style="height:29px"></span><span class="wb-spark-bar" style="height:35px"></span>
+                        <span class="wb-spark-bar" style="height:44px"></span><span class="wb-spark-bar" style="height:26px"></span><span class="wb-spark-bar" style="height:32px"></span><span class="wb-spark-bar" style="height:48px"></span><span class="wb-spark-bar" style="height:37px"></span>
+                        <span class="wb-spark-bar" style="height:25px"></span><span class="wb-spark-bar" style="height:39px"></span><span class="wb-spark-bar" style="height:42px"></span><span class="wb-spark-bar" style="height:30px"></span><span class="wb-spark-bar" style="height:45px"></span>
+                      </div>
+                    </div>
+                    <div class="wb-card">
+                      <div class="wb-card-head"><span data-i18n="wb.dash.up">Uplink &amp; Exit Node</span><span class="mono">2.14 GB</span></div>
+                      <div class="wb-metric-big tabular">1.9 MB/s</div>
+                      <div class="wb-spark-bars" id="wbUpSpark">
+                        <span class="wb-spark-bar is-up" style="height:14px"></span><span class="wb-spark-bar is-up" style="height:18px"></span><span class="wb-spark-bar is-up" style="height:12px"></span><span class="wb-spark-bar is-up" style="height:26px"></span><span class="wb-spark-bar is-up" style="height:20px"></span>
+                        <span class="wb-spark-bar is-up" style="height:16px"></span><span class="wb-spark-bar is-up" style="height:28px"></span><span class="wb-spark-bar is-up" style="height:21px"></span><span class="wb-spark-bar is-up" style="height:15px"></span><span class="wb-spark-bar is-up" style="height:19px"></span>
+                        <span class="wb-spark-bar is-up" style="height:25px"></span><span class="wb-spark-bar is-up" style="height:14px"></span><span class="wb-spark-bar is-up" style="height:22px"></span><span class="wb-spark-bar is-up" style="height:31px"></span><span class="wb-spark-bar is-up" style="height:24px"></span>
+                        <span class="wb-spark-bar is-up" style="height:13px"></span><span class="wb-spark-bar is-up" style="height:20px"></span><span class="wb-spark-bar is-up" style="height:27px"></span><span class="wb-spark-bar is-up" style="height:17px"></span><span class="wb-spark-bar is-up" style="height:29px"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wb-card">
+                    <div class="wb-card-head"><span data-i18n="wb.dash.events">Recent Routing Decisions</span><span class="mono">MRS + Inline Active</span></div>
+                    <div class="wb-row-list">
+                      <div class="wb-row"><span class="mono">Cursor · api.openai.com:443</span><span class="proto-tag is-reality">RULE-SET · ai_mrs</span><span class="mono" style="color:var(--accent)">JP-Reality-01</span></div>
+                      <div class="wb-row"><span class="mono">git · github.com:443</span><span class="proto-tag is-anytls">DOMAIN-SUFFIX</span><span class="mono" style="color:var(--accent)">SG-AnyTLS-02</span></div>
+                      <div class="wb-row"><span class="mono">Chrome · doubleclick.net:443</span><span class="proto-tag is-reject">RULE-SET · ads_mrs</span><span class="mono" style="color:var(--red)">REJECT</span></div>
+                      <div class="wb-row"><span class="mono">curl · 192.168.1.1:80</span><span class="proto-tag">IP-CIDR (no-resolve)</span><span class="mono" style="color:var(--green)">DIRECT</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 2: Proxies & Subscriptions -->
+                <div class="wb-pane" data-wb-pane="proxies">
+                  <div class="wb-card">
+                    <div class="wb-card-head">
+                      <span data-i18n="wb.proxies.title">Active Group · Auto Select</span>
+                      <button type="button" class="mini-action-btn" id="wbBatchPingBtn" data-i18n="wb.proxies.ping">Batch Test Delays</button>
+                    </div>
+                    <div class="wb-node-grid">
+                      <button type="button" class="wb-node-card selected" data-node-name="JP-Reality-01">
+                        <div class="wb-node-top"><span>JP-Reality-01</span><span class="delay-text">42ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-reality">VLESS · REALITY</span><span class="mono" style="font-size:10px;color:var(--text-muted)">Vision</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="HK-AnyTLS-02">
+                        <div class="wb-node-top"><span>HK-AnyTLS-02</span><span class="delay-text">36ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-anytls">AnyTLS</span><span class="mono" style="font-size:10px;color:var(--text-muted)">UoT v2</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="US-Hy2-Hop">
+                        <div class="wb-node-top"><span>US-Hy2-Hop</span><span class="delay-text is-mid">124ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-hy2">Hysteria2</span><span class="mono" style="font-size:10px;color:var(--text-muted)">mport</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="SG-SS2022-EIH">
+                        <div class="wb-node-top"><span>SG-SS2022-EIH</span><span class="delay-text">58ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-ss22">SS 2022</span><span class="mono" style="font-size:10px;color:var(--text-muted)">BLAKE3</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="DE-VLESS-gRPC">
+                        <div class="wb-node-top"><span>DE-VLESS-gRPC</span><span class="delay-text is-mid">138ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag is-reality">VLESS · gRPC</span><span class="mono" style="font-size:10px;color:var(--text-muted)">ALPN h2</span></div>
+                      </button>
+                      <button type="button" class="wb-node-card" data-node-name="TW-Trojan-HU">
+                        <div class="wb-node-top"><span>TW-Trojan-HU</span><span class="delay-text">49ms</span></div>
+                        <div class="wb-node-bottom"><span class="proto-tag">Trojan · HTTPUpgrade</span><span class="mono" style="font-size:10px;color:var(--text-muted)">TLS</span></div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 3: Routing Logs -->
+                <div class="wb-pane" data-wb-pane="logs">
+                  <div class="wb-card">
+                    <div class="wb-card-head">
+                      <span data-i18n="wb.logs.title">Live Routing Event Stream</span>
+                      <span class="mono" style="font-size:11px;color:var(--text-muted)" data-i18n="wb.logs.hint">Click + Rule to prepend and deduplicate top-down rule</span>
+                    </div>
+                    <div class="wb-row-list">
+                      <div class="wb-row">
+                        <span class="mono">claude · https://api.anthropic.com/v1/messages</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="*.anthropic.com -> Proxy">+ *.anthropic.com</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">Safari · https://registry.npmjs.org/blake3</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="registry.npmjs.org -> Proxy">+ registry.npmjs.org</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">curl · 172.16.40.10:8080 (internal-git.local)</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="internal-git.local -> DIRECT">+ DIRECT</button>
+                      </div>
+                      <div class="wb-row">
+                        <span class="mono">Chrome · ads.doubleclick.net:443</span>
+                        <button type="button" class="mini-action-btn" data-add-rule="ads.doubleclick.net -> REJECT">+ REJECT</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 4: MITM Capture -->
+                <div class="wb-pane" data-wb-pane="mitm">
+                  <div class="wb-card">
+                    <div class="wb-card-head">
+                      <span data-i18n="wb.mitm.title">HTTPS MITM Decryption &amp; Capture</span>
+                      <button type="button" class="mini-action-btn" id="wbCopyCurlBtn" data-i18n="wb.mitm.curl">Copy cURL</button>
+                    </div>
+                    <div class="wb-row-list">
+                      <div class="wb-row"><span class="mono" style="color:var(--green)">GET 200</span><span class="mono">https://api.openai.com/v1/models</span><span class="mono" style="color:var(--text-muted)">84ms · 6.4 KB</span></div>
+                      <div class="wb-row"><span class="mono" style="color:var(--amber)">POST 302</span><span class="mono">https://login.example.com/oauth/authorize</span><span class="mono" style="color:var(--text-muted)">header-rewrite</span></div>
+                      <div class="wb-row"><span class="mono" style="color:var(--red)">GET 403</span><span class="mono">https://telemetry.vendor.com/v2/beacon</span><span class="mono" style="color:var(--red)">REJECT-200</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specs-strip">
+        <div class="container">
+          <div class="specs-grid">
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.1.val">Zero</div>
+              <div class="spec-stat-label" data-i18n="specs.1.label">External Core Binaries</div>
+              <div class="spec-stat-sub" data-i18n="specs.1.sub">In-process Go proxy, DNS, TUN &amp; MITM engine</div>
+            </div>
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.2.val">9</div>
+              <div class="spec-stat-label" data-i18n="specs.2.label">Modern Outbound Protocols</div>
+              <div class="spec-stat-sub" data-i18n="specs.2.sub">SS 2022, VLESS REALITY, Hy2, AnyTLS, Trojan, VMess</div>
+            </div>
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.3.val">O(log N)</div>
+              <div class="spec-stat-label" data-i18n="specs.3.label">Native MRS Binary Engine</div>
+              <div class="spec-stat-sub" data-i18n="specs.3.sub">LOUDS Succinct Trie &amp; sorted IPv4/IPv6 ranges</div>
+            </div>
+            <div class="spec-stat">
+              <div class="spec-stat-val tabular" data-i18n="specs.4.val">5</div>
+              <div class="spec-stat-label" data-i18n="specs.4.label">Unified Traffic Modes</div>
+              <div class="spec-stat-sub" data-i18n="specs.4.sub">Split, Proxy, Global, TUN virtual NIC &amp; Direct</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compat-strip">
+        <div class="container">
+          <p class="compat-heading" data-i18n="compat.heading">Drop-in compatibility across subscriptions, formats, and system takeover layers</p>
+          <div class="compat-groups">
+            <span class="compat-item" data-i18n-html="compat.1"><strong>Clash / Mihomo</strong> YAML & <code>.mrs</code></span>
+            <span class="compat-item" data-i18n-html="compat.2"><strong>Shadowrocket</strong> <code>.conf</code> & <code>.sgmodule</code></span>
+            <span class="compat-item" data-i18n-html="compat.3"><strong>SIP022 / SIP023</strong> SS 2022 + EIH</span>
+            <span class="compat-item" data-i18n-html="compat.4"><strong>VLESS</strong> REALITY & Vision</span>
+            <span class="compat-item" data-i18n-html="compat.5"><strong>gRPC</strong> & HTTPUpgrade</span>
+            <span class="compat-item" data-i18n-html="compat.6"><strong>macOS</strong> utun & <strong>Windows</strong> WinTun</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="bento.eyebrow">Core Architecture</span>
+          <h2 class="section-title" data-i18n="bento.title">Engineered as one cohesive in-process network instrument.</h2>
+          <p class="section-desc" data-i18n="bento.desc">No spawning external daemons, no fragile REST control bridges. Every packet path shares memory with routing, DNS, process attribution, and UI telemetry.</p>
+        </div>
+
+        <div class="arch-bento">
+          <article class="bento-cell bento-span-6">
+            <span class="cell-kicker" data-i18n="bento.1.k">01 · SELF-BUILT PROTOCOLS</span>
+            <h3 class="cell-title" data-i18n="bento.1.t">Shadowsocks 2022, REALITY, Hysteria2 &amp; AnyTLS</h3>
+            <p class="cell-desc" data-i18n="bento.1.d">Full SIP022/SIP023 with BLAKE3 session subkeys and multi-user EIH, VLESS with uTLS/Vision, QUIC port-hopping Hysteria2, AnyTLS multiplexing, plus gRPC and HTTPUpgrade transports.</p>
+            <div class="pill-row">
+              <span class="feature-pill">SS 2022</span>
+              <span class="feature-pill">VLESS REALITY</span>
+              <span class="feature-pill">gRPC · HTTPUpgrade</span>
+              <span class="feature-pill">Hysteria2</span>
+              <span class="feature-pill">AnyTLS UoT v2</span>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-span-6">
+            <span class="cell-kicker" data-i18n="bento.2.k">02 · BINARY RULE ENGINE</span>
+            <h3 class="cell-title" data-i18n="bento.2.t">Native Mihomo .mrs &amp; Clash inline</h3>
+            <p class="cell-desc" data-i18n="bento.2.d">Direct zstd binary decoding of LOUDS Succinct Tries for domain sets and sorted closed ranges for IP CIDRs with strict no-resolve DNS control.</p>
+            <div class="pill-row">
+              <span class="feature-pill">MRSv1 Zstd</span>
+              <span class="feature-pill">LOUDS Trie</span>
+              <span class="feature-pill">type: inline</span>
+              <span class="feature-pill">no-resolve</span>
+            </div>
+          </article>
+
+          <article class="bento-cell bento-span-4">
+            <span class="cell-kicker" data-i18n="bento.3.k">03 · LOGS TO RULES</span>
+            <h3 class="cell-title" data-i18n="bento.3.t">One-Click Rule Creation with Auto-Dedup</h3>
+            <p class="cell-desc" data-i18n="bento.3.d">Inspect full request URLs and async PTR hostnames in Routing Logs, then prepend domain, wildcard root, block, or app rules straight to the top.</p>
+          </article>
+
+          <article class="bento-cell bento-span-4">
+            <span class="cell-kicker" data-i18n="bento.4.k">04 · MULTI-HOP CHAINS</span>
+            <h3 class="cell-title" data-i18n="bento.4.t">Strict Relay, Failover &amp; Load Balance</h3>
+            <p class="cell-desc" data-i18n="bento.4.d">Compose subscription nodes and self-hosted proxies into dialer-proxy chains, automatic failover tiers, or round-robin pools.</p>
+          </article>
+
+          <article class="bento-cell bento-span-4">
+            <span class="cell-kicker" data-i18n="bento.5.k">05 · HTTPS MITM &amp; REWRITE</span>
+            <h3 class="cell-title" data-i18n="bento.5.t">Local CA, Body Regex &amp; cURL Replay</h3>
+            <p class="cell-desc" data-i18n="bento.5.d">Generate and trust a local root CA, inspect decrypted HTTP/HTTPS headers and bodies, rewrite headers/302/body, or replay as cURL.</p>
+          </article>
+
+          <article class="bento-cell bento-span-12">
+            <span class="cell-kicker" data-i18n="bento.6.k">06 · CROSS-PLATFORM TAKEOVER</span>
+            <h3 class="cell-title" data-i18n="bento.6.t">PAC Smart Bypass, System Proxy &amp; TUN</h3>
+            <p class="cell-desc" data-i18n="bento.6.d">Choose clean PAC bypass, global system proxy, macOS utun or Windows WinTun transparent capture, or pure local Mixed :2333 port.</p>
+            <div class="pill-row">
+              <span class="feature-pill">PAC Bypass</span>
+              <span class="feature-pill">macOS utun</span>
+              <span class="feature-pill">Windows WinTun</span>
+              <span class="feature-pill">Wi-Fi Scenes</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="sim.eyebrow">Interactive Matcher</span>
+          <h2 class="section-title" data-i18n="sim.title">Test Nexora rule evaluation live in your browser.</h2>
+          <p class="section-desc" data-i18n="sim.desc">Enter any domain, IPv4/IPv6 address, or process:host pair to preview how Nexora resolves MRS domain tries, inline Clash rules, GeoIP, and process matching.</p>
+        </div>
+
+        <div class="bezel-shell">
+          <div class="sim-box">
+            <div class="sim-input-row">
+              <input id="simInput" class="sim-input" type="text" value="api.openai.com" aria-label="Rule Match Query" />
+              <button type="button" id="simRunBtn" class="btn btn-primary btn-sm" data-i18n="sim.btn">Simulate Match</button>
+            </div>
+            <div class="sim-presets">
+              <button type="button" class="sim-chip" data-sim-preset="api.openai.com">api.openai.com</button>
+              <button type="button" class="sim-chip" data-sim-preset="curl:api.anthropic.com">curl:api.anthropic.com</button>
+              <button type="button" class="sim-chip" data-sim-preset="ads.doubleclick.net">ads.doubleclick.net</button>
+              <button type="button" class="sim-chip" data-sim-preset="192.168.1.1">192.168.1.1</button>
+              <button type="button" class="sim-chip" data-sim-preset="bilibili.com">bilibili.com</button>
+            </div>
+            <div class="sim-result">
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.target">Query Input</span><span class="sim-res-v" id="simOutTarget">api.openai.com</span></div>
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.rule">Matched Rule</span><span class="sim-res-v" id="simOutRule">RULE-SET,ai_proxy_mrs</span></div>
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.source">Engine Layer</span><span class="sim-res-v" id="simOutSource">Native .mrs Binary DomainSet</span></div>
+              <div class="sim-res-item"><span class="sim-res-k" data-i18n="sim.k.action">Final Outbound</span><span class="sim-res-v" style="color:var(--accent)" id="simOutAction">Proxy -> JP-Reality-01</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+          <h2 class="section-title" data-i18n="faq.title">Common engineering questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q"><span data-i18n="faq.1.q">Does Nexora bundle or depend on an external Mihomo / Xray binary?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.1.a">No. Nexora compiles its own Go networking core directly into the application binary: SOCKS5/HTTP(S)/SS/SS2022/VLESS/VMess/Trojan/Hysteria2/AnyTLS dialers, DNS resolver, MITM engine, TUN stack, and rule matcher all run in-process.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span data-i18n="faq.2.q">How do the five routing modes prioritize user rules?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.2.a">Across Split, Proxy, Global, TUN, and Direct modes, explicit user rules and rule-sets are always evaluated first before falling back to the mode default outbound, preventing sudden leaks or ignored local bypass rules.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span data-i18n="faq.3.q">Which subscription and rule-set formats can I import directly?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.3.a">Paste Clash / Mihomo YAML, Shadowrocket .conf or .sgmodule URLs, Base64 subscriptions, or raw node URIs. Remote .mrs binary rule-sets (domain &amp; ipcidr) and Clash type: inline rule-providers are supported natively.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span data-i18n="faq.4.q">How is Nexora related to Reeve (usereeve.si)?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="faq-a" data-i18n="faq.4.a">Nexora shares the same MokitaStark engineering lineage and restrained hardware-grade design philosophy as Reeve. Both ship as native Go desktop applications with strict local-first control.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="cta-panel">
+          <h2 data-i18n="cta.title">Ready to run a cleaner, faster proxy stack?</h2>
+          <p data-i18n="cta.desc">Install Nexora v0.1.0 for macOS or Windows and experience zero-external-core routing telemetry.</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="/download" data-i18n="cta.primary">Download v0.1.0</a>
+            <a class="btn btn-secondary" href="/docs" data-i18n="cta.secondary">View Documentation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora Desktop Network Workbench · Built in Go</span>
+      <div class="footer-links">
+        <a href="/protocols" data-i18n="footer.protocols">Protocols</a>
+        <a href="/docs" data-i18n="footer.docs">Docs</a>
+        <a href="/download" data-i18n="footer.download">Download</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve Family (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261202-2"></script>
+  <script src="/app.js?v=20261202-2"></script>
+</body>
+</html>

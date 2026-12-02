@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · User Guide, Rules &amp; MITM Documentation</title>
+  <meta name="description" content="Learn how to get started with Nexora five-mode routing, subscription groups, one-click log rules, .mrs rule-sets, MITM certificates, and URL rewrites." />
+  <link rel="canonical" href="https://nexora.usereeve.si/docs" />
+  <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/docs" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/docs" />
+  <link rel="alternate" hreflang="x-default" href="https://nexora.usereeve.si/docs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexora" />
+  <meta property="og:url" content="https://nexora.usereeve.si/docs" />
+  <meta property="og:title" content="Nexora · User Guide, Rules &amp; MITM Documentation" />
+  <meta property="og:description" content="Learn how to get started with Nexora five-mode routing, subscription groups, one-click log rules, .mrs rule-sets, MITM certificates, and URL rewrites." />
+  <meta property="og:locale" content="en_US" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-2" />
+</head>
+<body data-page="docs">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v0.1.0</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/" data-i18n="nav.home">Overview</a>
+          <a href="/protocols" data-i18n="nav.protocols">Protocols</a>
+          <a href="/docs" class="active" data-i18n="nav.docs">Docs</a>
+          <a href="/download" data-i18n="nav.download">Download</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Feedback</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="切换到简体中文">中文</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.1.0</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="docs.eyebrow">Documentation</span>
+        <h1 class="page-hero-title" data-i18n="docs.title">Architecture, Rules &amp; Operations Guide</h1>
+        <p class="page-hero-desc" data-i18n="docs.desc">Practical workflows for five-mode routing, subscription cleanup, .mrs rule-set inspection, MITM certificate trust, and multi-hop proxy chains.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="docs-grid">
+          <article class="doc-card">
+            <h3 data-i18n="docs.c1.t">1. Five-Mode Unified Switcher</h3>
+            <p data-i18n="docs.c1.p">Switch seamlessly between Split, Proxy, Global, TUN, and Direct from the Dashboard, Top Bar, or Menu Tray. Explicit user rules and rule-sets are always evaluated ahead of mode fallback so LAN bypasses and block rules never regress.</p>
+            <ul>
+              <li data-i18n-html="docs.c1.l1"><strong>Split (PAC)</strong>: Only rule-matched traffic enters Nexora; direct connections stay native OS sockets.</li>
+              <li data-i18n-html="docs.c1.l2"><strong>Proxy / Global</strong>: System proxy at 127.0.0.1:2333; rules still run first before group or global selection.</li>
+              <li data-i18n-html="docs.c1.l3"><strong>TUN</strong>: Native macOS utun / Windows WinTun L3 capture with process-level routing logs.</li>
+            </ul>
+            <pre class="code-block">export HTTP_PROXY=http://127.0.0.1:2333
+export HTTPS_PROXY=http://127.0.0.1:2333
+export ALL_PROXY=socks5://127.0.0.1:2333</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c2.t">2. Subscriptions, Groups &amp; Collapsible Cards</h3>
+            <p data-i18n="docs.c2.p">Import Clash / Mihomo YAML, Shadowrocket .conf, Base64 subscriptions, or raw URIs (ss://, vless://, hysteria2://, anytls://, trojan://, vmess://). Left-rail cards fold/expand cleanly and display unsupported protocol reasons when present.</p>
+            <ul>
+              <li data-i18n-html="docs.c2.l1"><strong>Custom Groups</strong>: Pin select, url-test, fallback, or load-balance groups by regex filter or explicit nodes.</li>
+              <li data-i18n-html="docs.c2.l2"><strong>Protocol Badges</strong>: Nodes surface REALITY, Hysteria2, AnyTLS, SS 2022, gRPC, and HTTPUpgrade tags live.</li>
+            </ul>
+            <pre class="code-block">vless://uuid@edge.example.com:443?security=reality&amp;type=grpc&amp;serviceName=Gun#JP-gRPC</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c3.t">3. Routing Logs -&gt; One-Click Deduplicated Rules</h3>
+            <p data-i18n="docs.c3.p">Every inbound HTTP/HTTPS/SOCKS5/UDP/TUN event records process name, destination host/URL, matched rule, and outbound node. Expand any row in Routing Logs to prepend exact host, *.root domain, direct, reject, or app rules with automatic signature deduplication.</p>
+            <pre class="code-block">DOMAIN-SUFFIX,anthropic.com,Proxy
+PROCESS-NAME,Cursor,AI-Group
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c4.t">4. Native .mrs Binary Rule-Sets &amp; Settings Sync</h3>
+            <p data-i18n="docs.c4.p">Open Settings -&gt; Rule-Sets &amp; Config to manage Clash rule-providers and custom .mrs lists. URLs ending in .mrs auto-enable zstd binary decoding and display loaded entry counts, sync timestamps, and manual Refresh All.</p>
+            <pre class="code-block">rule-providers:
+  ads_mrs: { type: http, behavior: domain, format: mrs, url: https://example.com/ads.mrs }
+  lan_inline: { type: inline, behavior: ipcidr, payload: ["10.0.0.0/8"] }</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c5.t">5. HTTPS MITM, URL Rewrite &amp; cURL Replay</h3>
+            <p data-i18n="docs.c5.p">Enable MITM in Capture &amp; MITM, generate and trust the local root CA certificate in your OS keychain, and configure target hostnames. Inspect decrypted headers/bodies, inject or rewrite headers/302/body regex, copy cURL commands, or replay through the active proxy.</p>
+            <pre class="code-block">^https?://.*/beacon\.js - reject-200
+^https?://api\.example\.com/.* "X-Env: staging" req-header</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c6.t">6. Multi-Hop Proxy Chains &amp; Shadowsocks 2022 EIH</h3>
+            <p data-i18n="docs.c6.p">In Proxy Chains, enter 2+ node or group names separated by commas to build sequential dialer-proxy tunnels (entry -&gt; relay -&gt; exit), failover backups, or round-robin balancers. For multi-user SS 2022, supply iPSK:uPSK directly in the node password.</p>
+            <pre class="code-block">ss://2022-blake3-aes-256-gcm:iPSK_B64:uPSK_B64@relay.example.com:8388#SS22-EIH</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora Desktop Network Workbench · Built in Go</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Overview</a>
+        <a href="/protocols" data-i18n="footer.protocols">Protocols</a>
+        <a href="/download" data-i18n="footer.download">Download</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve Family (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261202-2"></script>
+  <script src="/app.js?v=20261202-2"></script>
+</body>
+</html>

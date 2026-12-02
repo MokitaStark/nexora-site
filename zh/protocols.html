@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark" data-locale="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · 自研代理内核、传输层协议与原生 MRS 引擎矩阵</title>
+  <meta name="description" content="查看 Nexora 自研代理内核的完整出站协议、传输层（TCP / WS / HTTPUpgrade / gRPC）、多跳代理链编排与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
+  <link rel="canonical" href="https://nexora.usereeve.si/zh/protocols" />
+  <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/protocols" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/protocols" />
+  <link rel="alternate" hreflang="x-default" href="https://nexora.usereeve.si/protocols" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexora" />
+  <meta property="og:url" content="https://nexora.usereeve.si/zh/protocols" />
+  <meta property="og:title" content="Nexora · 自研代理内核、传输层协议与原生 MRS 引擎矩阵" />
+  <meta property="og:description" content="查看 Nexora 自研代理内核的完整出站协议、传输层（TCP / WS / HTTPUpgrade / gRPC）、多跳代理链编排与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-2" />
+</head>
+<body data-page="protocols">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/zh/" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v0.1.0</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/zh/" data-i18n="nav.home">概览</a>
+          <a href="/zh/protocols" class="active" data-i18n="nav.protocols">协议矩阵</a>
+          <a href="/zh/docs" data-i18n="nav.docs">使用文档</a>
+          <a href="/zh/download" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.0</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="proto.eyebrow">自研内核与协议</span>
+        <h1 class="page-hero-title" data-i18n="proto.title">完整协议矩阵与传输层，全量内建。</h1>
+        <p class="page-hero-desc" data-i18n="proto.desc">每个主要出站拨号器均同时覆盖 TCP 流转发与 UDP 数据报中继（原生 UDP、QUIC Datagram 或 UoT v2），并可任意组合为多跳代理链。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.55rem;margin-bottom:18px" data-i18n="proto.t1.title">出站协议能力矩阵</h2>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th data-i18n="proto.t1.col1">协议</th>
+                <th data-i18n="proto.t1.col2">传输层支持</th>
+                <th data-i18n="proto.t1.col3">UDP 中继</th>
+                <th data-i18n="proto.t1.col4">安全特性与协议规范要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Shadowsocks 2022</strong></td>
+                <td class="mono">TCP / UDP</td>
+                <td class="mono">AES-ECB SepHdr / XChaCha20</td>
+                <td data-i18n="proto.ss22.feat">完整 SIP022 / SIP023（2022-blake3-aes-128/256-gcm、chacha20），±30s 防重放窗口，请求盐绑定校验与多用户 EIH</td>
+              </tr>
+              <tr>
+                <td><strong>VLESS</strong></td>
+                <td class="mono">TCP / TLS / REALITY / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">VLESS Cmd 0x02</td>
+                <td data-i18n="proto.vless.feat">XTLS Vision 流控（raw/tcp）、REALITY（X25519 + uTLS 指纹 + ShortID）、gRPC 自动协商 ALPN h2</td>
+              </tr>
+              <tr>
+                <td><strong>Hysteria2</strong></td>
+                <td class="mono">QUIC</td>
+                <td class="mono">QUIC Datagram</td>
+                <td data-i18n="proto.hy2.feat">QUIC Brutal 拥塞控制、多端口跳跃（mport）、Salamander 混淆、Datagram 分包大小动态重试</td>
+              </tr>
+              <tr>
+                <td><strong>AnyTLS</strong></td>
+                <td class="mono">TLS (uTLS + Pool)</td>
+                <td class="mono">SagerNet UoT v2</td>
+                <td data-i18n="proto.anytls.feat">多路复用会话连接池、SHA-256 证书指纹固定、uTLS 指纹伪装、SagerNet UoT v2 UDP 隧道</td>
+              </tr>
+              <tr>
+                <td><strong>VMess</strong></td>
+                <td class="mono">TCP / TLS / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">Mux / UDP</td>
+                <td data-i18n="proto.vmess.feat">AEAD 头部加密、TLS/WS/HTTPUpgrade/gRPC 传输层、JSON 与 Shadowrocket 格式 URI 双向解析</td>
+              </tr>
+              <tr>
+                <td><strong>Trojan</strong></td>
+                <td class="mono">TLS / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">Trojan UDP-over-TCP</td>
+                <td data-i18n="proto.trojan.feat">TLS/WS/HTTPUpgrade/gRPC 上的 SHA224 凭证握手与 UDP-over-TCP 封装</td>
+              </tr>
+              <tr>
+                <td><strong>SOCKS5 / HTTP(S) / SS</strong></td>
+                <td class="mono">TCP / TLS</td>
+                <td class="mono">UDP Associate / SS AEAD</td>
+                <td data-i18n="proto.socks.feat">SOCKS5 与 HTTP(S) 入站/出站、HTTP Basic 鉴权及嵌套代理链基础拨号</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.55rem;margin:48px 0 18px" data-i18n="proto.t2.title">规则引擎与系统接管能力</h2>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th data-i18n="proto.t2.col1">子系统</th>
+                <th data-i18n="proto.t2.col2">支持格式 / 模式</th>
+                <th data-i18n="proto.t2.col3">内核实现要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="proto.rs.name">规则集与内联展开引擎</strong></td>
+                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs（domain / ipcidr） · Clash type: inline · 列表 / YAML · no-resolve</td>
+                <td data-i18n="proto.rs.detail">直接 zstd 解压解码 LOUDS Succinct Trie 与有序 IP 闭区间二分检索，16MB 安全限制与磁盘缓存预加载</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.chain.name">原生多跳代理链</strong></td>
+                <td class="mono" data-i18n="proto.chain.fmt">严格顺序多跳串联 · 故障转移 · 负载均衡</td>
+                <td data-i18n="proto.chain.detail">递归解析拨号链，支持将机场订阅节点与自建中转服务器混合编排</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.take.name">系统接管与进程归因</strong></td>
+                <td class="mono" data-i18n="proto.take.fmt">PAC 智能旁路 · 系统代理 · macOS utun · Windows WinTun · Mixed :2333</td>
+                <td data-i18n="proto.take.detail">异步 PTR 域名反解、macOS 进程路径归因、内置 DoH/Fake-IP 解析与可选 MITM 解密</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora 跨平台桌面网络工作台 · 基于 Go 原生构建</span>
+      <div class="footer-links">
+        <a href="/zh/" data-i18n="nav.home">概览</a>
+        <a href="/zh/docs" data-i18n="footer.docs">使用文档</a>
+        <a href="/zh/download" data-i18n="footer.download">下载</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve 产品家族 (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261202-2"></script>
+  <script src="/app.js?v=20261202-2"></script>
+</body>
+</html>

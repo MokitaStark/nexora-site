@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · Download Desktop Releases for macOS &amp; Windows</title>
+  <meta name="description" content="Download Nexora desktop builds" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="download">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="./index.html" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="./assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="./assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v<span class="live-version-num">{ver}</span></span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="./index.html" data-i18n="nav.home">Overview</a>
+          <a href="./protocols.html" data-i18n="nav.protocols">Protocols</a>
+          <a href="./docs.html" data-i18n="nav.docs">Docs</a>
+          <a href="./download.html" class="active" data-i18n="nav.download">Download</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Feedback</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch Language">中文</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="dl.eyebrow">Official Builds</span>
+        <h1 class="page-hero-title" data-i18n="dl.title">Download Nexora Desktop v{ver}</h1>
+        <p class="page-hero-desc" data-i18n="dl.desc">Select your platform build from MokitaStark/nexora-releases.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="bezel-shell" style="margin-bottom:24px">
+          <div class="sim-box" style="padding:16px 20px">
+            <span style="font-size:13.5px;color:var(--text-secondary)" data-i18n="dl.note">Preview note</span>
+          </div>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card" id="dl-mac-arm64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.mac_arm.title">macOS · Apple Silicon (arm64)</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
+            </div>
+            <div class="dl-card-meta">darwin_arm64 · .dmg / .app · macOS 13.0+</div>
+            <p class="cell-desc" data-i18n="dl.mac_arm.desc">Apple Silicon Macs</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+              <a class="btn btn-secondary btn-sm" href="./docs.html" data-i18n="dl.btn.docs">Read Setup Guide</a>
+            </div>
+          </article>
+
+          <article class="dl-card" id="dl-mac-x64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.mac_x64.title">macOS · Intel (x64)</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
+            </div>
+            <div class="dl-card-meta">darwin_x64 · .dmg / .app · macOS 13.0+</div>
+            <p class="cell-desc" data-i18n="dl.mac_x64.desc">Intel Macs</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+            </div>
+          </article>
+
+          <article class="dl-card" id="dl-win-x64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.win_x64.title">Windows · x64 (64-bit)</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
+            </div>
+            <div class="dl-card-meta">windows_x64 · .exe · Windows 10/11</div>
+            <p class="cell-desc" data-i18n="dl.win_x64.desc">Windows x64 PCs</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+            </div>
+          </article>
+
+          <article class="dl-card" id="dl-win-arm64">
+            <div class="dl-card-head">
+              <h2 class="dl-card-title" data-i18n="dl.win_arm.title">Windows · ARM64</h2>
+              <span class="proto-tag is-reality dl-detected-badge" hidden data-i18n="dl.detected">Recommended for your device</span>
+            </div>
+            <div class="dl-card-meta">windows_arm64 · .exe · Windows 11 ARM</div>
+            <p class="cell-desc" data-i18n="dl.win_arm.desc">Windows ARM64 PCs</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MokitaStark/nexora-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.btn.releases">Open GitHub Releases</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora Desktop Network Workbench · Built in Go</span>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="nav.home">Overview</a>
+        <a href="./protocols.html" data-i18n="footer.protocols">Protocols</a>
+        <a href="./docs.html" data-i18n="footer.docs">Docs</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve Family (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

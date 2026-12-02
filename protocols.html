@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · Core Engine, Protocols &amp; MRS Routing Matrix</title>
+  <meta name="description" content="Complete outbound protocol, transport layer (TCP, WebSocket, HTTPUpgrade, gRPC), multi-hop chain, and native Mihomo .mrs rule engine specification for Nexora." />
+  <link rel="canonical" href="https://nexora.usereeve.si/protocols" />
+  <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/protocols" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/protocols" />
+  <link rel="alternate" hreflang="x-default" href="https://nexora.usereeve.si/protocols" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexora" />
+  <meta property="og:url" content="https://nexora.usereeve.si/protocols" />
+  <meta property="og:title" content="Nexora · Core Engine, Protocols &amp; MRS Routing Matrix" />
+  <meta property="og:description" content="Complete outbound protocol, transport layer (TCP, WebSocket, HTTPUpgrade, gRPC), multi-hop chain, and native Mihomo .mrs rule engine specification for Nexora." />
+  <meta property="og:locale" content="en_US" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-2" />
+</head>
+<body data-page="protocols">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v0.1.0</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/" data-i18n="nav.home">Overview</a>
+          <a href="/protocols" class="active" data-i18n="nav.protocols">Protocols</a>
+          <a href="/docs" data-i18n="nav.docs">Docs</a>
+          <a href="/download" data-i18n="nav.download">Download</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Feedback</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="切换到简体中文">中文</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.1.0</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="proto.eyebrow">Core &amp; Protocols</span>
+        <h1 class="page-hero-title" data-i18n="proto.title">Full protocol &amp; transport stack, compiled in.</h1>
+        <p class="page-hero-desc" data-i18n="proto.desc">Every dialer supports both TCP streams and UDP datagram relaying (native UDP, QUIC datagrams, or UDP-over-TCP v2) plus composable multi-hop chains.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.55rem;margin-bottom:18px" data-i18n="proto.t1.title">Outbound Protocol Matrix</h2>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th data-i18n="proto.t1.col1">Protocol</th>
+                <th data-i18n="proto.t1.col2">Transports</th>
+                <th data-i18n="proto.t1.col3">UDP Relay</th>
+                <th data-i18n="proto.t1.col4">Security &amp; Spec Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Shadowsocks 2022</strong></td>
+                <td class="mono">TCP / UDP</td>
+                <td class="mono">AES-ECB SepHdr / XChaCha20</td>
+                <td data-i18n="proto.ss22.feat">SIP022 / SIP023 (2022-blake3-aes-128/256-gcm, chacha20), replay window check, request salt binding, multi-user EIH</td>
+              </tr>
+              <tr>
+                <td><strong>VLESS</strong></td>
+                <td class="mono">TCP / TLS / REALITY / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">VLESS Cmd 0x02</td>
+                <td data-i18n="proto.vless.feat">XTLS Vision (raw/tcp), REALITY (X25519 + uTLS + ShortID), ALPN h2 for gRPC</td>
+              </tr>
+              <tr>
+                <td><strong>Hysteria2</strong></td>
+                <td class="mono">QUIC</td>
+                <td class="mono">QUIC Datagram</td>
+                <td data-i18n="proto.hy2.feat">QUIC brutal congestion adaptation, multi-port hopping (mport), Salamander obfuscation, dynamic datagram retry</td>
+              </tr>
+              <tr>
+                <td><strong>AnyTLS</strong></td>
+                <td class="mono">TLS (uTLS + Pool)</td>
+                <td class="mono">SagerNet UoT v2</td>
+                <td data-i18n="proto.anytls.feat">Session multiplexing pool, SHA-256 cert pin, uTLS fingerprint, SagerNet UoT v2 UDP tunnel</td>
+              </tr>
+              <tr>
+                <td><strong>VMess</strong></td>
+                <td class="mono">TCP / TLS / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">Mux / UDP</td>
+                <td data-i18n="proto.vmess.feat">AEAD header encryption, TLS/WS/HTTPUpgrade/gRPC transports, JSON &amp; Shadowrocket URI parsing</td>
+              </tr>
+              <tr>
+                <td><strong>Trojan</strong></td>
+                <td class="mono">TLS / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">Trojan UDP-over-TCP</td>
+                <td data-i18n="proto.trojan.feat">SHA224 credential over TLS/WS/HTTPUpgrade/gRPC, UDP-over-TCP encapsulation</td>
+              </tr>
+              <tr>
+                <td><strong>SOCKS5 / HTTP(S) / SS</strong></td>
+                <td class="mono">TCP / TLS</td>
+                <td class="mono">UDP Associate / SS AEAD</td>
+                <td data-i18n="proto.socks.feat">SOCKS5 &amp; HTTP(S) inbound/outbound, HTTP Basic auth, multi-hop dialer chaining</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.55rem;margin:48px 0 18px" data-i18n="proto.t2.title">Rule-Set &amp; Takeover Capabilities</h2>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th data-i18n="proto.t2.col1">Subsystem</th>
+                <th data-i18n="proto.t2.col2">Supported Formats / Modes</th>
+                <th data-i18n="proto.t2.col3">Implementation Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="proto.rs.name">Rule-Set &amp; Inline Engine</strong></td>
+                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs (domain/ipcidr) · Clash type: inline · List / YAML · no-resolve</td>
+                <td data-i18n="proto.rs.detail">Zstd + LOUDS Succinct Trie &amp; sorted netip closed-range binary search, 16MB safety cap, disk cache preload</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.chain.name">Native Proxy Chains</strong></td>
+                <td class="mono" data-i18n="proto.chain.fmt">Strict multi-hop relay · Failover · Load Balance</td>
+                <td data-i18n="proto.chain.detail">Recursive dialer resolution mixing subscription nodes and standalone custom servers</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="proto.take.name">Traffic Takeover &amp; Attribution</strong></td>
+                <td class="mono" data-i18n="proto.take.fmt">PAC Smart Bypass · System Proxy · macOS utun · Windows WinTun · Mixed :2333</td>
+                <td data-i18n="proto.take.detail">Async PTR backfill, process attribution, local DNS DoH/Fake-IP &amp; optional MITM interception</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora Desktop Network Workbench · Built in Go</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Overview</a>
+        <a href="/docs" data-i18n="footer.docs">Docs</a>
+        <a href="/download" data-i18n="footer.download">Download</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve Family (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261202-2"></script>
+  <script src="/app.js?v=20261202-2"></script>
+</body>
+</html>

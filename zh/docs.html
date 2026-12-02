@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark" data-locale="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora · 快速上手、分流规则、MITM 解密与代理链文档</title>
+  <meta name="description" content="快速掌握 Nexora 五模式切换、订阅与自定义分组、分流日志一键加规则、原生 .mrs 规则集管理、HTTPS MITM 根证书与 URL Rewrite 使用指南。" />
+  <link rel="canonical" href="https://nexora.usereeve.si/zh/docs" />
+  <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/docs" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/docs" />
+  <link rel="alternate" hreflang="x-default" href="https://nexora.usereeve.si/docs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexora" />
+  <meta property="og:url" content="https://nexora.usereeve.si/zh/docs" />
+  <meta property="og:title" content="Nexora · 快速上手、分流规则、MITM 解密与代理链文档" />
+  <meta property="og:description" content="快速掌握 Nexora 五模式切换、订阅与自定义分组、分流日志一键加规则、原生 .mrs 规则集管理、HTTPS MITM 根证书与 URL Rewrite 使用指南。" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-2" />
+</head>
+<body data-page="docs">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/zh/" class="brand" aria-label="Nexora Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
+          <span>Nexora</span>
+          <span class="version-chip">v0.1.0</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/zh/" data-i18n="nav.home">概览</a>
+          <a href="/zh/protocols" data-i18n="nav.protocols">协议矩阵</a>
+          <a href="/zh/docs" class="active" data-i18n="nav.docs">使用文档</a>
+          <a href="/zh/download" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/nexora-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.0</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="docs.eyebrow">使用文档</span>
+        <h1 class="page-hero-title" data-i18n="docs.title">配置、分流规则与抓包调试指南</h1>
+        <p class="page-hero-desc" data-i18n="docs.desc">涵盖五模式切换、订阅与分组管理、.mrs 规则集刷新、HTTPS MITM 证书信任、URL Rewrite 与多跳代理链的最佳实践。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="docs-grid">
+          <article class="doc-card">
+            <h3 data-i18n="docs.c1.t">1. 五模式统一切换与规则始终优先</h3>
+            <p data-i18n="docs.c1.p">可在仪表盘、顶部命令条或托盘菜单一键切换分流、代理、全局、TUN 与直连模式。任意模式下，用户自定义规则与规则集始终优先于默认出口执行，保证内网直连与拦截规则不会失效。</p>
+            <ul>
+              <li data-i18n-html="docs.c1.l1"><strong>分流模式（PAC）</strong>：仅命中代理规则的流量经过 Nexora，直连站点保持原生直连延迟。</li>
+              <li data-i18n-html="docs.c1.l2"><strong>代理 / 全局模式</strong>：启用 127.0.0.1:2333 系统代理，命中规则后按策略组或全局选定节点转发。</li>
+              <li data-i18n-html="docs.c1.l3"><strong>TUN 虚拟网卡</strong>：启用 macOS utun 或 Windows WinTun 三层透明接管与全进程日志追踪。</li>
+            </ul>
+            <pre class="code-block">export HTTP_PROXY=http://127.0.0.1:2333
+export HTTPS_PROXY=http://127.0.0.1:2333
+export ALL_PROXY=socks5://127.0.0.1:2333</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c2.t">2. 订阅导入、折叠分组与自建节点</h3>
+            <p data-i18n="docs.c2.p">支持粘贴 Clash / Mihomo YAML、Shadowrocket .conf、Base64 订阅或单行节点链接。左侧订阅列表可点击折叠展开包含分组，并自动提示过滤原因或展示实时流量配额与到期时间。</p>
+            <ul>
+              <li data-i18n-html="docs.c2.l1"><strong>自定义策略组</strong>：支持按正则过滤节点或显式挑选节点组建 select / url-test / fallback 分组。</li>
+              <li data-i18n-html="docs.c2.l2"><strong>协议徽章识别</strong>：卡片实时区分标注 REALITY、Hysteria2、AnyTLS、SS 2022、gRPC 与 HTTPUpgrade。</li>
+            </ul>
+            <pre class="code-block">vless://uuid@edge.example.com:443?security=reality&amp;type=grpc&amp;serviceName=Gun#JP-gRPC</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c3.t">3. 分流日志完整网址展示与一键置顶加规则</h3>
+            <p data-i18n="docs.c3.p">实时记录入站 HTTP/HTTPS/SOCKS5/UDP/TUN 事件，展示进程名、完整请求地址与异步反解域名。点击条目展开后，可一键将精确域名、*.根域名、直连、拦截或进程规则置顶写入分流列表并自动去重。</p>
+            <pre class="code-block">DOMAIN-SUFFIX,anthropic.com,Proxy
+PROCESS-NAME,Cursor,AI-Group
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c4.t">4. 原生 .mrs 二进制规则集与实时状态监控</h3>
+            <p data-i18n="docs.c4.p">在「设置 -&gt; 规则集与配置」中可直接添加 .mrs 或列表规则 URL，系统自动识别 zstd 二进制格式、展示条目数、同步时间与异常信息，并支持点击「立即更新全部」强制刷新。</p>
+            <pre class="code-block">rule-providers:
+  ads_mrs: { type: http, behavior: domain, format: mrs, url: https://example.com/ads.mrs }
+  lan_inline: { type: inline, behavior: ipcidr, payload: ["10.0.0.0/8"] }</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c5.t">5. HTTPS MITM 抓包、URL Rewrite 与 cURL 重放</h3>
+            <p data-i18n="docs.c5.p">在「抓包与 MITM」页面生成并引导系统信任本地 CA 证书后，即可在开启的域名上解密查看完整 Header 与正文，支持 rewrite 重写动作与一键复制 cURL 或本地重放请求。</p>
+            <pre class="code-block">^https?://.*/beacon\.js - reject-200
+^https?://api\.example\.com/.* "X-Env: staging" req-header</pre>
+          </article>
+
+          <article class="doc-card">
+            <h3 data-i18n="docs.c6.t">6. 多跳代理链编排与 SS 2022 多用户 EIH</h3>
+            <p data-i18n="docs.c6.p">在「代理链编排」中输入逗号分隔的 2 个以上节点或分组名即可组建顺序多跳或冗余链路；若服务器启用 Shadowsocks 2022 多用户 EIH，只需按 iPSK:uPSK 格式填入节点密码即可原生认证。</p>
+            <pre class="code-block">ss://2022-blake3-aes-256-gcm:iPSK_B64:uPSK_B64@relay.example.com:8388#SS22-EIH</pre>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">Nexora 跨平台桌面网络工作台 · 基于 Go 原生构建</span>
+      <div class="footer-links">
+        <a href="/zh/" data-i18n="nav.home">概览</a>
+        <a href="/zh/protocols" data-i18n="footer.protocols">协议矩阵</a>
+        <a href="/zh/download" data-i18n="footer.download">下载</a>
+        <a href="https://github.com/MokitaStark/nexora-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://usereeve.si" target="_blank" rel="noopener noreferrer" data-i18n="footer.reeve">Reeve 产品家族 (usereeve.si)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261202-2"></script>
+  <script src="/app.js?v=20261202-2"></script>
+</body>
+</html>
