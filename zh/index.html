@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · 跨平台原生网络代理、智能分流与抓包调试客户端</title>
-  <meta name="description" content="Nexora 是基于 Go 与 nsgo 原生打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 TUIC v5、WireGuard (WARP)、Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS、JS 脚本与原生 .mrs 二进制规则集。" />
+  <meta name="description" content="Nexora 是基于 Go 与 nsgo 原生打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 12 大协议（TUIC v5、WireGuard WARP、SS 2022、VLESS REALITY/XHTTP、Hysteria2、AnyTLS、SSH）、AND/OR/NOT 与 IP-ASN 规则、二进制 JS 脚本与原生 .mrs 规则集。" />
   <link rel="canonical" href="https://nexora.usereeve.si/zh/" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/zh/" />
   <meta property="og:title" content="Nexora · 跨平台原生网络代理、智能分流与抓包调试客户端" />
-  <meta property="og:description" content="Nexora 是基于 Go 与 nsgo 原生打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 TUIC v5、WireGuard (WARP)、Shadowsocks 2022、VLESS REALITY、Hysteria2、AnyTLS、JS 脚本与原生 .mrs 二进制规则集。" />
+  <meta property="og:description" content="Nexora 是基于 Go 与 nsgo 原生打造的跨平台网络代理、智能分流与抓包调试桌面端，内置自研内核完整支持 12 大协议（TUIC v5、WireGuard WARP、SS 2022、VLESS REALITY/XHTTP、Hysteria2、AnyTLS、SSH）、AND/OR/NOT 与 IP-ASN 规则、二进制 JS 脚本与原生 .mrs 规则集。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-7" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
           <span>Nexora</span>
-          <span class="version-chip">v0.1.0</span>
+          <span class="version-chip">v0.2.0</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -51,7 +51,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.0</a>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.2.0</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -69,8 +69,8 @@
             <span>SYS.CORE // GO 1.27 + <a class="nsgo-inline-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo</a> NATIVE UI · IN-PROCESS · MIXED :2333</span>
           </div>
           <a class="release-pill" href="/zh/download">
-            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 正式发布</span>
-            <span data-i18n="hero.pill.text">自研 Go 原生内核 · 11 大协议 + JS 脚本 + DoQ + 原生 MRS</span>
+            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.2.0 正式发布</span>
+            <span data-i18n="hero.pill.text">自研 Go 原生内核 · 12 大协议 + XHTTP/Fragment + JS 脚本 + 原生 MRS</span>
           </a>
 
           <h1 class="hero-title">
@@ -78,18 +78,18 @@
             <span class="hero-title-muted" data-i18n="hero.title.2">精密分流与抓包控制台。</span>
           </h1>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">面向 macOS 与 Windows 的跨平台自研代理、智能分流与 HTTPS MITM 调试桌面端。内置 TUIC v5 / WireGuard / SS 2022 / VLESS REALITY 等 11 大协议、goja JS 脚本引擎、DoQ 加密 DNS、HAR 1.2 抓包导出与微秒级 .mrs 二进制规则引擎。</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">面向 macOS 与 Windows 的跨平台自研代理、智能分流与 HTTPS MITM 调试桌面端。内置 TUIC v5 / WireGuard / SS 2022 / VLESS REALITY &amp; XHTTP / SSH 等 12 大协议、AND/OR/NOT 与 IP-ASN 复合规则、二进制 JS 脚本、DoQ 加密 DNS、多配置方案快照与微秒级 .mrs 规则引擎。</p>
 
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="/zh/download" data-i18n="hero.cta.primary">下载桌面端 v0.1.0</a>
+            <a class="btn btn-primary" href="/zh/download" data-i18n="hero.cta.primary">下载桌面端 v0.2.0</a>
             <a class="btn btn-secondary" href="/zh/protocols" data-i18n="hero.cta.secondary">查看协议能力矩阵</a>
           </div>
 
           <div class="hero-metrics">
             <span><span class="dot"></span><span data-i18n="hero.m.1">零外挂内核</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.2">11 大自研出站协议</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.2">12 大自研出站协议</span></span>
             <span><span class="dot"></span><span data-i18n="hero.m.3">TCP/UDP + utun / WinTun</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.4">Shadowrocket 脚本 / DoQ / .mrs</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.4">Shadowrocket 模块 / 脚本 / .mrs</span></span>
           </div>
         </div>
 
@@ -409,9 +409,9 @@
               <div class="spec-stat-sub" data-i18n="specs.1.sub">代理协议、DoH/Fake-IP、TUN 与 MITM 同进程直连</div>
             </div>
             <div class="spec-stat">
-              <div class="spec-stat-val tabular" data-i18n="specs.2.val">11 类</div>
+              <div class="spec-stat-val tabular" data-i18n="specs.2.val">12 类</div>
               <div class="spec-stat-label" data-i18n="specs.2.label">现代出站协议支持</div>
-              <div class="spec-stat-sub" data-i18n="specs.2.sub">TUIC v5、WireGuard WARP、SS 2022、REALITY、Hy2、AnyTLS</div>
+              <div class="spec-stat-sub" data-i18n="specs.2.sub">TUIC v5、WireGuard WARP、SS 2022、REALITY/XHTTP、Hy2、AnyTLS、SSH</div>
             </div>
             <div class="spec-stat">
               <div class="spec-stat-val tabular" data-i18n="specs.3.val">O(log N)</div>
@@ -543,7 +543,7 @@
               </div>
               <div class="nsgo-layer">
                 <span class="nsgo-layer-k" data-i18n="nsgo.l3.k">03 · 全自研 Go 网络内核</span>
-                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">11 大协议 · JS 脚本 · DoQ · TUN</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">12 大协议 · JS 脚本 · DoQ · TUN</span>
                 <span class="nsgo-layer-d" data-i18n="nsgo.l3.d">单一可执行文件，冷启动极速响应、极低内存占用</span>
               </div>
             </div>
@@ -616,9 +616,9 @@
       <div class="container">
         <div class="cta-panel">
           <h2 data-i18n="cta.title">准备好切换一套更纯净快速的代理控制台了吗？</h2>
-          <p data-i18n="cta.desc">下载适用于 macOS 或 Windows 的 Nexora v0.1.0，在一个窗口内掌控协议链路、规则命中与流量调试。</p>
+          <p data-i18n="cta.desc">下载适用于 macOS 或 Windows 的 Nexora v0.2.0，在一个窗口内掌控协议链路、规则命中与流量调试。</p>
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="/zh/download" data-i18n="cta.primary">下载 v0.1.0</a>
+            <a class="btn btn-primary" href="/zh/download" data-i18n="cta.primary">下载 v0.2.0</a>
             <a class="btn btn-secondary" href="/zh/docs" data-i18n="cta.secondary">阅读使用文档</a>
           </div>
         </div>
@@ -640,7 +640,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-6"></script>
-  <script src="/app.js?v=20261202-6"></script>
+  <script src="/i18n-data.js?v=20261202-7"></script>
+  <script src="/app.js?v=20261202-7"></script>
 </body>
 </html>

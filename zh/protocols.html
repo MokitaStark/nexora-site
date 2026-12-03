@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · 自研代理内核、传输层协议与原生 MRS 引擎矩阵</title>
-  <meta name="description" content="查看 Nexora 自研代理内核的 11 大出站协议、传输层、JS [Script] / [Map Local]、DoQ DNS 与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
+  <meta name="description" content="查看 Nexora 自研代理内核的 12 大出站协议、XHTTP/simple-obfs/TLS Fragment 传输层、JS [Script] / [Map Local]、DoQ DNS 与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
   <link rel="canonical" href="https://nexora.usereeve.si/zh/protocols" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/protocols" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/protocols" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/zh/protocols" />
   <meta property="og:title" content="Nexora · 自研代理内核、传输层协议与原生 MRS 引擎矩阵" />
-  <meta property="og:description" content="查看 Nexora 自研代理内核的 11 大出站协议、传输层、JS [Script] / [Map Local]、DoQ DNS 与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
+  <meta property="og:description" content="查看 Nexora 自研代理内核的 12 大出站协议、XHTTP/simple-obfs/TLS Fragment 传输层、JS [Script] / [Map Local]、DoQ DNS 与 Mihomo .mrs / Clash inline 规则引擎技术矩阵。" />
   <meta property="og:locale" content="zh_CN" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-7" />
 </head>
 <body data-page="protocols">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
           <span>Nexora</span>
-          <span class="version-chip">v0.1.0</span>
+          <span class="version-chip">v0.2.0</span>
         </a>
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
           <a href="/zh/" data-i18n="nav.home">概览</a>
@@ -46,7 +46,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.0</a>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.2.0</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -121,9 +121,9 @@
               </tr>
               <tr>
                 <td><strong>VLESS</strong></td>
-                <td class="mono">TCP / TLS / REALITY / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">TCP / TLS / REALITY / WS / HTTPUpgrade / gRPC / XHTTP</td>
                 <td class="mono">VLESS Cmd 0x02</td>
-                <td data-i18n="proto.vless.feat">XTLS Vision 流控（raw/tcp）、REALITY（X25519 + uTLS 指纹 + ShortID）、gRPC 自动协商 ALPN h2</td>
+                <td data-i18n="proto.vless.feat">XTLS Vision 流控（raw/tcp）、REALITY（X25519 + uTLS + ShortID）、XHTTP/SplitHTTP 全双工 H2 与 TLS Fragment</td>
               </tr>
               <tr>
                 <td><strong>Hysteria2</strong></td>
@@ -159,13 +159,19 @@
                 <td><strong>Trojan</strong></td>
                 <td class="mono">TLS / WS / HTTPUpgrade / gRPC</td>
                 <td class="mono">Trojan UDP-over-TCP</td>
-                <td data-i18n="proto.trojan.feat">TLS/WS/HTTPUpgrade/gRPC 上的 SHA224 凭证握手与 UDP-over-TCP 封装</td>
+                <td data-i18n="proto.trojan.feat">TLS/WS/HTTPUpgrade/gRPC 上的 SHA224 凭证握手、TLS Fragment 与 UDP-over-TCP 封装</td>
+              </tr>
+              <tr>
+                <td><strong>SSH Tunnel</strong></td>
+                <td class="mono">TCP / TLS Fragment (Pooled)</td>
+                <td class="mono">TCP Stream Only</td>
+                <td data-i18n="proto.ssh.feat">支持密码与私钥认证、路由器级连接池复用与自动回收，支持编排进多跳代理链</td>
               </tr>
               <tr>
                 <td><strong>SOCKS5 / HTTP(S) / SS</strong></td>
-                <td class="mono">TCP / TLS</td>
-                <td class="mono">UDP Associate / SS AEAD</td>
-                <td data-i18n="proto.socks.feat">SOCKS5 与 HTTP(S) 入站/出站、HTTP Basic 鉴权及嵌套代理链基础拨号</td>
+                <td class="mono">TCP / TLS / simple-obfs (http/tls)</td>
+                <td class="mono">UDP Associate / SS AEAD / udp-relay</td>
+                <td data-i18n="proto.socks.feat">SOCKS5 与 HTTP(S) 入站/出站、SS simple-obfs (http/tls)、udp-relay=false 策略与多跳代理链</td>
               </tr>
             </tbody>
           </table>
@@ -183,9 +189,9 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong data-i18n="proto.rs.name">规则集与内联展开引擎</strong></td>
-                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs（domain / ipcidr） · Shadowrocket RULE-SET / DOMAIN-SET · Clash inline · no-resolve</td>
-                <td data-i18n="proto.rs.detail">直接 zstd 解压解码 LOUDS Succinct Trie 与有序 IP 闭区间二分检索，16MB 安全限制与磁盘缓存预加载</td>
+                <td><strong data-i18n="proto.rs.name">规则集与复合逻辑规则</strong></td>
+                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs · AND/OR/NOT · IP-ASN · PROTOCOL · SRC-IP · SCRIPT · ssid / policy-path 策略组</td>
+                <td data-i18n="proto.rs.detail">zstd LOUDS 前缀树与 IP 区间检索、内置主流 ASN 网段匹配、递归组合规则与磁盘缓存预加载</td>
               </tr>
               <tr>
                 <td><strong data-i18n="proto.chain.name">原生多跳代理链</strong></td>
@@ -193,14 +199,14 @@
                 <td data-i18n="proto.chain.detail">递归解析拨号链，支持将机场订阅节点与自建中转服务器混合编排</td>
               </tr>
               <tr>
-                <td><strong data-i18n="proto.take.name">系统接管与进程归因</strong></td>
-                <td class="mono" data-i18n="proto.take.fmt">PAC 智能旁路 · 系统代理 · macOS utun · Windows WinTun · Mixed :2333</td>
-                <td data-i18n="proto.take.detail">异步 PTR 域名反解、macOS 进程路径归因、内置 DoH/DoQ/Fake-IP 解析与可选 MITM 解密</td>
+                <td><strong data-i18n="proto.take.name">系统接管与流量排行</strong></td>
+                <td class="mono" data-i18n="proto.take.fmt">PAC 智能旁路 · 系统代理 · macOS utun · Windows WinTun · 持久化流量排行</td>
+                <td data-i18n="proto.take.detail">异步 PTR 反解、进程归因、按进程与域名累计流量排行、工作区备份恢复与多配置方案快照</td>
               </tr>
               <tr>
-                <td><strong data-i18n="proto.plugin.name">脚本、Map Local 与 HAR</strong></td>
-                <td class="mono" data-i18n="proto.plugin.fmt">Shadowrocket [Script] (goja JS) · [Map Local] · 双向 [Header/Body Rewrite] · HAR 1.2</td>
-                <td data-i18n="proto.plugin.detail">支持 http-request/response/cron 与 $persistentStore/$httpClient、gzip/br 透明正则改写及 HAR 1.2 抓包导出</td>
+                <td><strong data-i18n="proto.plugin.name">脚本、模块生态与 HAR</strong></td>
+                <td class="mono" data-i18n="proto.plugin.fmt">Shadowrocket [Script] (binary-body-mode/event/dns/rule) · .sgmodule #!arguments · HAR 1.2</td>
+                <td data-i18n="proto.plugin.detail">支持 Uint8Array 二进制报文、$persistentStore/$httpClient、远程模块一键更新与 HAR 1.2 抓包导出</td>
               </tr>
               <tr>
                 <td><strong data-i18n="proto.dns.name">加密 DNS 与策略分流</strong></td>
@@ -228,7 +234,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-6"></script>
-  <script src="/app.js?v=20261202-6"></script>
+  <script src="/i18n-data.js?v=20261202-7"></script>
+  <script src="/app.js?v=20261202-7"></script>
 </body>
 </html>

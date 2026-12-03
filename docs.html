@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · User Guide, Rules &amp; MITM Documentation</title>
-  <meta name="description" content="Learn how to get started with Nexora five-mode routing, QR image import, DoQ &amp; per-domain DNS routing, [Script] / [Map Local] / HAR 1.2 export, and MITM certificates." />
+  <meta name="description" content="Learn how to get started with Nexora five-mode routing, AND/OR/NOT &amp; IP-ASN rules, .sgmodule parameters, Workspace snapshots, DoQ DNS, [Script] / [Map Local] / HAR 1.2 export, and MITM certificates." />
   <link rel="canonical" href="https://nexora.usereeve.si/docs" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/docs" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/docs" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/docs" />
   <meta property="og:title" content="Nexora · User Guide, Rules &amp; MITM Documentation" />
-  <meta property="og:description" content="Learn how to get started with Nexora five-mode routing, QR image import, DoQ &amp; per-domain DNS routing, [Script] / [Map Local] / HAR 1.2 export, and MITM certificates." />
+  <meta property="og:description" content="Learn how to get started with Nexora five-mode routing, AND/OR/NOT &amp; IP-ASN rules, .sgmodule parameters, Workspace snapshots, DoQ DNS, [Script] / [Map Local] / HAR 1.2 export, and MITM certificates." />
   <meta property="og:locale" content="en_US" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-7" />
 </head>
 <body data-page="docs">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
           <span>Nexora</span>
-          <span class="version-chip">v0.1.0</span>
+          <span class="version-chip">v0.2.0</span>
         </a>
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
           <a href="/" data-i18n="nav.home">Overview</a>
@@ -46,7 +46,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.1.0</a>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.2.0</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -138,7 +138,7 @@ edge.internal = 127.0.0.10</pre>
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-6"></script>
-  <script src="/app.js?v=20261202-6"></script>
+  <script src="/i18n-data.js?v=20261202-7"></script>
+  <script src="/app.js?v=20261202-7"></script>
 </body>
 </html>

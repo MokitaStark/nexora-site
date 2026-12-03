@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · Cross-Platform Native Proxy, Smart Routing &amp; MITM Workbench</title>
-  <meta name="description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports TUIC v5, WireGuard (WARP), Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, JS scripting, DoQ DNS, and native .mrs rule-sets." />
+  <meta name="description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports 12 protocols (TUIC v5, WireGuard WARP, SS 2022, VLESS REALITY/XHTTP, Hysteria2, AnyTLS, SSH), AND/OR/NOT &amp; IP-ASN rules, binary JS scripts, DoQ DNS, and native .mrs rule-sets." />
   <link rel="canonical" href="https://nexora.usereeve.si/" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/" />
   <meta property="og:title" content="Nexora · Cross-Platform Native Proxy, Smart Routing &amp; MITM Workbench" />
-  <meta property="og:description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports TUIC v5, WireGuard (WARP), Shadowsocks 2022, VLESS REALITY, Hysteria2, AnyTLS, JS scripting, DoQ DNS, and native .mrs rule-sets." />
+  <meta property="og:description" content="Nexora is a cross-platform native desktop proxy, smart routing, and HTTPS MITM client built in Go. Supports 12 protocols (TUIC v5, WireGuard WARP, SS 2022, VLESS REALITY/XHTTP, Hysteria2, AnyTLS, SSH), AND/OR/NOT &amp; IP-ASN rules, binary JS scripts, DoQ DNS, and native .mrs rule-sets." />
   <meta property="og:locale" content="en_US" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-7" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
           <span>Nexora</span>
-          <span class="version-chip">v0.1.0</span>
+          <span class="version-chip">v0.2.0</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -51,7 +51,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.1.0</a>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.2.0</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -69,8 +69,8 @@
             <span>SYS.CORE // GO 1.27 + <a class="nsgo-inline-link" href="https://nsgo.dev/" target="_blank" rel="noopener noreferrer">nsgo</a> NATIVE UI · IN-PROCESS · MIXED :2333</span>
           </div>
           <a class="release-pill" href="/download">
-            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.1.0 Release</span>
-            <span data-i18n="hero.pill.text">Self-Built Go Core · 11 Protocols + JS Script + DoQ + Native MRS</span>
+            <span class="release-pill-tag" data-i18n="hero.pill.tag">v0.2.0 Release</span>
+            <span data-i18n="hero.pill.text">Self-Built Go Core · 12 Protocols + XHTTP/Fragment + JS Script + MRS</span>
           </a>
 
           <h1 class="hero-title">
@@ -78,18 +78,18 @@
             <span class="hero-title-muted" data-i18n="hero.title.2">Precision Routing &amp; MITM.</span>
           </h1>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">A zero-external-dependency desktop network workbench for macOS and Windows. Built-in 11 modern proxy protocols (TUIC v5, WireGuard WARP, SS 2022, REALITY), goja JS scripts, DoQ DNS, HAR 1.2 capture export, and microsecond .mrs evaluation.</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">A zero-external-dependency desktop network workbench for macOS and Windows. Built-in 12 modern proxy protocols (TUIC v5, WireGuard WARP, SS 2022, REALITY/XHTTP, SSH), AND/OR/NOT &amp; IP-ASN rules, binary JS scripts, DoQ DNS, Workspace snapshots, and microsecond .mrs evaluation.</p>
 
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="/download" data-i18n="hero.cta.primary">Download Desktop v0.1.0</a>
+            <a class="btn btn-primary" href="/download" data-i18n="hero.cta.primary">Download Desktop v0.2.0</a>
             <a class="btn btn-secondary" href="/protocols" data-i18n="hero.cta.secondary">Explore Protocol Matrix</a>
           </div>
 
           <div class="hero-metrics">
             <span><span class="dot"></span><span data-i18n="hero.m.1">Zero external core binaries</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.2">11 modern outbound protocols</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.2">12 modern outbound protocols</span></span>
             <span><span class="dot"></span><span data-i18n="hero.m.3">TCP + UDP + WinTun &amp; macOS utun</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m.4">Shadowrocket [Script] / DoQ / .mrs</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m.4">Shadowrocket .sgmodule / [Script] / .mrs</span></span>
           </div>
         </div>
 
@@ -409,9 +409,9 @@
               <div class="spec-stat-sub" data-i18n="specs.1.sub">In-process Go proxy, DNS, TUN &amp; MITM engine</div>
             </div>
             <div class="spec-stat">
-              <div class="spec-stat-val tabular" data-i18n="specs.2.val">11</div>
+              <div class="spec-stat-val tabular" data-i18n="specs.2.val">12</div>
               <div class="spec-stat-label" data-i18n="specs.2.label">Modern Outbound Protocols</div>
-              <div class="spec-stat-sub" data-i18n="specs.2.sub">TUIC v5, WireGuard WARP, SS 2022, REALITY, Hy2, AnyTLS</div>
+              <div class="spec-stat-sub" data-i18n="specs.2.sub">TUIC v5, WireGuard WARP, SS 2022, REALITY/XHTTP, Hy2, AnyTLS, SSH</div>
             </div>
             <div class="spec-stat">
               <div class="spec-stat-val tabular" data-i18n="specs.3.val">O(log N)</div>
@@ -543,7 +543,7 @@
               </div>
               <div class="nsgo-layer">
                 <span class="nsgo-layer-k" data-i18n="nsgo.l3.k">03 · SELF-BUILT GO CORE</span>
-                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">11 Protocols · JS Script · DoQ · TUN</span>
+                <span class="nsgo-layer-t" data-i18n="nsgo.l3.t">12 Protocols · JS Script · DoQ · TUN</span>
                 <span class="nsgo-layer-d" data-i18n="nsgo.l3.d">Single native executable with instant startup and low RAM usage</span>
               </div>
             </div>
@@ -616,9 +616,9 @@
       <div class="container">
         <div class="cta-panel">
           <h2 data-i18n="cta.title">Ready to run a cleaner, faster proxy stack?</h2>
-          <p data-i18n="cta.desc">Install Nexora v0.1.0 for macOS or Windows and experience zero-external-core routing telemetry.</p>
+          <p data-i18n="cta.desc">Install Nexora v0.2.0 for macOS or Windows and experience zero-external-core routing telemetry.</p>
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="/download" data-i18n="cta.primary">Download v0.1.0</a>
+            <a class="btn btn-primary" href="/download" data-i18n="cta.primary">Download v0.2.0</a>
             <a class="btn btn-secondary" href="/docs" data-i18n="cta.secondary">View Documentation</a>
           </div>
         </div>
@@ -640,7 +640,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-6"></script>
-  <script src="/app.js?v=20261202-6"></script>
+  <script src="/i18n-data.js?v=20261202-7"></script>
+  <script src="/app.js?v=20261202-7"></script>
 </body>
 </html>

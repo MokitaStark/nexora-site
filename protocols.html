@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora · Core Engine, Protocols &amp; MRS Routing Matrix</title>
-  <meta name="description" content="Complete outbound protocol (TUIC v5, WireGuard, SS 2022, REALITY, Hysteria2, AnyTLS), transport layer, JS [Script] / [Map Local], DoQ DNS, and native Mihomo .mrs engine specification for Nexora." />
+  <meta name="description" content="Complete 12-protocol outbound matrix (TUIC v5, WireGuard, SS 2022, REALITY/XHTTP, Hysteria2, AnyTLS, SSH, simple-obfs, TLS Fragment), JS [Script] / [Map Local], DoQ DNS, and native Mihomo .mrs engine specification for Nexora." />
   <link rel="canonical" href="https://nexora.usereeve.si/protocols" />
   <link rel="alternate" hreflang="en" href="https://nexora.usereeve.si/protocols" />
   <link rel="alternate" hreflang="zh-Hans" href="https://nexora.usereeve.si/zh/protocols" />
@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="Nexora" />
   <meta property="og:url" content="https://nexora.usereeve.si/protocols" />
   <meta property="og:title" content="Nexora · Core Engine, Protocols &amp; MRS Routing Matrix" />
-  <meta property="og:description" content="Complete outbound protocol (TUIC v5, WireGuard, SS 2022, REALITY, Hysteria2, AnyTLS), transport layer, JS [Script] / [Map Local], DoQ DNS, and native Mihomo .mrs engine specification for Nexora." />
+  <meta property="og:description" content="Complete 12-protocol outbound matrix (TUIC v5, WireGuard, SS 2022, REALITY/XHTTP, Hysteria2, AnyTLS, SSH, simple-obfs, TLS Fragment), JS [Script] / [Map Local], DoQ DNS, and native Mihomo .mrs engine specification for Nexora." />
   <meta property="og:locale" content="en_US" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-6" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-7" />
 </head>
 <body data-page="protocols">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -31,7 +31,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/app-icon.png" alt="Nexora" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/app-icon-light.png" alt="Nexora" width="24" height="24" />
           <span>Nexora</span>
-          <span class="version-chip">v0.1.0</span>
+          <span class="version-chip">v0.2.0</span>
         </a>
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
           <a href="/" data-i18n="nav.home">Overview</a>
@@ -46,7 +46,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.1.0</a>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Get Nexora v0.2.0</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -121,9 +121,9 @@
               </tr>
               <tr>
                 <td><strong>VLESS</strong></td>
-                <td class="mono">TCP / TLS / REALITY / WS / HTTPUpgrade / gRPC</td>
+                <td class="mono">TCP / TLS / REALITY / WS / HTTPUpgrade / gRPC / XHTTP</td>
                 <td class="mono">VLESS Cmd 0x02</td>
-                <td data-i18n="proto.vless.feat">XTLS Vision (raw/tcp), REALITY (X25519 + uTLS + ShortID), ALPN h2 for gRPC</td>
+                <td data-i18n="proto.vless.feat">XTLS Vision (raw/tcp), REALITY (X25519 + uTLS + ShortID), XHTTP/SplitHTTP full-duplex H2, TLS Fragment</td>
               </tr>
               <tr>
                 <td><strong>Hysteria2</strong></td>
@@ -159,13 +159,19 @@
                 <td><strong>Trojan</strong></td>
                 <td class="mono">TLS / WS / HTTPUpgrade / gRPC</td>
                 <td class="mono">Trojan UDP-over-TCP</td>
-                <td data-i18n="proto.trojan.feat">SHA224 credential over TLS/WS/HTTPUpgrade/gRPC, UDP-over-TCP encapsulation</td>
+                <td data-i18n="proto.trojan.feat">SHA224 credential over TLS/WS/HTTPUpgrade/gRPC, TLS Fragment &amp; UDP-over-TCP encapsulation</td>
+              </tr>
+              <tr>
+                <td><strong>SSH Tunnel</strong></td>
+                <td class="mono">TCP / TLS Fragment (Pooled)</td>
+                <td class="mono">TCP Stream Only</td>
+                <td data-i18n="proto.ssh.feat">Password &amp; private-key auth, pooled SSH sessions with automatic cleanup, and multi-hop chain support</td>
               </tr>
               <tr>
                 <td><strong>SOCKS5 / HTTP(S) / SS</strong></td>
-                <td class="mono">TCP / TLS</td>
-                <td class="mono">UDP Associate / SS AEAD</td>
-                <td data-i18n="proto.socks.feat">SOCKS5 &amp; HTTP(S) inbound/outbound, HTTP Basic auth, multi-hop dialer chaining</td>
+                <td class="mono">TCP / TLS / simple-obfs (http/tls)</td>
+                <td class="mono">UDP Associate / SS AEAD / udp-relay</td>
+                <td data-i18n="proto.socks.feat">SOCKS5 &amp; HTTP(S) inbound/outbound, SS simple-obfs (http/tls), udp-relay=false policy, multi-hop chaining</td>
               </tr>
             </tbody>
           </table>
@@ -183,9 +189,9 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong data-i18n="proto.rs.name">Rule-Set &amp; Inline Engine</strong></td>
-                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs (domain/ipcidr) · Shadowrocket RULE-SET / DOMAIN-SET · Clash inline · no-resolve</td>
-                <td data-i18n="proto.rs.detail">Zstd + LOUDS Succinct Trie &amp; sorted netip closed-range binary search, 16MB safety cap, disk cache preload</td>
+                <td><strong data-i18n="proto.rs.name">Rule-Set &amp; Composite Rules</strong></td>
+                <td class="mono" data-i18n="proto.rs.fmt">Mihomo .mrs · AND/OR/NOT · IP-ASN · PROTOCOL · SRC-IP · SCRIPT · ssid / policy-path groups</td>
+                <td data-i18n="proto.rs.detail">Zstd LOUDS Trie &amp; IP ranges, built-in major ASN tables, recursive logic rules, disk cache preload</td>
               </tr>
               <tr>
                 <td><strong data-i18n="proto.chain.name">Native Proxy Chains</strong></td>
@@ -193,14 +199,14 @@
                 <td data-i18n="proto.chain.detail">Recursive dialer resolution mixing subscription nodes and standalone custom servers</td>
               </tr>
               <tr>
-                <td><strong data-i18n="proto.take.name">Traffic Takeover &amp; Attribution</strong></td>
-                <td class="mono" data-i18n="proto.take.fmt">PAC Smart Bypass · System Proxy · macOS utun · Windows WinTun · Mixed :2333</td>
-                <td data-i18n="proto.take.detail">Async PTR backfill, process attribution, local DNS DoH/DoQ/Fake-IP &amp; optional MITM interception</td>
+                <td><strong data-i18n="proto.take.name">Traffic Takeover &amp; Stats</strong></td>
+                <td class="mono" data-i18n="proto.take.fmt">PAC Smart Bypass · System Proxy · macOS utun · Windows WinTun · Persistent Traffic Stats</td>
+                <td data-i18n="proto.take.detail">Async PTR backfill, process attribution, per-process &amp; per-host traffic rankings, Workspace snapshots</td>
               </tr>
               <tr>
-                <td><strong data-i18n="proto.plugin.name">Scripts, Map Local &amp; HAR</strong></td>
-                <td class="mono" data-i18n="proto.plugin.fmt">Shadowrocket [Script] (goja JS) · [Map Local] · [Header/Body Rewrite] · HAR 1.2</td>
-                <td data-i18n="proto.plugin.detail">http-request/response/cron with $persistentStore/$httpClient, gzip/br transparent body regex &amp; HAR 1.2 export</td>
+                <td><strong data-i18n="proto.plugin.name">Scripts, Modules &amp; HAR</strong></td>
+                <td class="mono" data-i18n="proto.plugin.fmt">Shadowrocket [Script] (binary-body-mode/event/dns/rule) · .sgmodule #!arguments · HAR 1.2</td>
+                <td data-i18n="proto.plugin.detail">Uint8Array binary bodies, $persistentStore/$httpClient, one-click .sgmodule remote update &amp; HAR 1.2 export</td>
               </tr>
               <tr>
                 <td><strong data-i18n="proto.dns.name">Encrypted DNS &amp; Policy</strong></td>
@@ -228,7 +234,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261202-6"></script>
-  <script src="/app.js?v=20261202-6"></script>
+  <script src="/i18n-data.js?v=20261202-7"></script>
+  <script src="/app.js?v=20261202-7"></script>
 </body>
 </html>
