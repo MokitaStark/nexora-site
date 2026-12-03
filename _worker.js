@@ -2,7 +2,7 @@
 // 负责边缘缓存代理 GitHub Releases 最新版本信息与多语言路由自动跳转。
 
 const RELEASE_REPO = "MokitaStark/nexora-releases";
-const FALLBACK_VERSION = "0.1.0";
+const FALLBACK_VERSION = "0.2.0";
 const UA = "NexoraWebsite/1.0 (+https://nexora.usereeve.si)";
 
 const PAGE_SLUGS = new Set(["/", "/protocols", "/docs", "/download"]);
